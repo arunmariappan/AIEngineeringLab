@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge 1: forms, marks and tests</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+</style></head>
+<body data-guide="aie-w2-bridge1" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 2</a> · Bridge 1</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Week 2 · Bridge 1 · Before Saturday 5 December · about 40 min</div>
+<h1>Forms, marks and tests</h1><p class="lede">On Saturday the model fills in forms, and you mark its work. This page gets you ready with six pretend tickets: an answer key, a mark sheet, a form that checks itself, and a test. You run files, read what they print, and change a word here and there. You don't write any code.</p>
+<ul class="meta"><li><b>Do it</b>after Week 1, before Saturday 5 December</li><li><b>Files</b><code>bridge1_python.py</code> · <code>data/bridge1_cases.jsonl</code> · <code>tests/test_bridge1.py</code> (no key needed; nothing leaves your laptop)</li><li><b>Questions</b>in the cohort WhatsApp group. If it needs a call, Arun sets up a one-to-one</li></ul>
+<p>Work down the steps and tick each one. Wherever you see <i>Look inside (for coders)</i>, opening it is optional: nothing on Saturday's main path needs it.</p><p><b>Python still looks strange?</b> That's fine: Week 1's eight things (<a href="../../week1-llm-foundations/exercises/bridge0.html">Bridge 0</a>) are enough. If you want more, <a href="../../week1-llm-foundations/exercises/python-basics.html">Python from zero</a> lessons 8–12 help with the folded parts.</p>
+<div class="notice"><div class="lab">The idea for Saturday</div><div class="big">Don't guess how good it is. Mark it.</div>You can't check a model's words one by one against a perfect answer. But you can give it 20 questions you know the answers to, and mark them like a school exam. That's called an <b>eval</b>, and every week from now on ends with one.</div>
+
+<ol class="steps"><li class="step" id="latest"><div class="head"><span class="num">1</span><h3>Get Week 2's folder and run the practice file</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Week 2 lives in a new folder, <code>week2-structure-and-measure</code>, next to Week 1's. In VS Code, with your Week 1 folder open, open a terminal and fetch it:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git pull --no-rebase --no-edit upstream main</code></pre></div><p>Copy the whole line: the two extra words let git combine Week 2 with your own work without stopping to ask. Your Week 1 changes stay as they are.</p><p>If git says <code>'upstream' does not appear to be a git repository</code>, you haven't done the Week 1 hand-in steps yet. That's fine: run this instead.</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git pull --no-rebase --no-edit</code></pre></div><p>Now choose <b>File › Open Folder</b>, open <code>week2-structure-and-measure</code>, open <b>Terminal › New Terminal</b>, and run the practice file. The first run installs this week's new packages, so give it a minute:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge1_python.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>A mark sheet with four <code>right</code> and two <code>WRONG</code>, then <code>SCORE: 4 right out of 6 (67%)</code>, then <code>FORM 1 passed</code>, and a refusal for <code>FORM 2</code>. That refusal is on purpose: step 4.</div></li><li class="step" id="lists"><div class="head"><span class="num">2</span><h3>The answer key: one line per ticket</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="day"><div class="lab">Every day</div><p>A teacher marking an exam needs two things side by side: the <b>answer key</b>, and what the student wrote.</p></div><p>Open <code>data/bridge1_cases.jsonl</code> in VS Code. Each line is one ticket:</p><div class="block"><div class="bar"><span>data/bridge1_cases.jsonl, line 5</span></div><pre class="wrap"><code>{&quot;id&quot;: 5, &quot;ticket&quot;: &quot;Since yesterday the invoice PDF prints the wrong GST number.&quot;, &quot;expected&quot;: &quot;bug&quot;, &quot;got&quot;: &quot;billing&quot;}</code></pre></div><table class="read"><tr><th>The piece</th><th>Read it aloud</th></tr><tr><td><code>&quot;ticket&quot;: &quot;Since yesterday the invoice PDF…&quot;</code></td><td>what the customer wrote</td></tr><tr><td><code>&quot;expected&quot;: &quot;bug&quot;</code></td><td>the <b>answer key</b>: what a person says is right</td></tr><tr><td><code>&quot;got&quot;: &quot;billing&quot;</code></td><td>what the pretend <b>model</b> said</td></tr></table><div class="words"><span class="lab">New words</span><b>JSON Lines (.jsonl)</b> = a text file with one JSON object on each line<br><b>case</b> = one question with its known right answer</div><p><b>Your turn: add a seventh ticket.</b> Copy line 6, paste it as a new last line, change <code>6</code> to <code>7</code>, and put your own ticket between the quotes. Choose the two labels from <code>bug</code>, <code>feature-request</code>, <code>question</code> and <code>billing</code>. Keep every <code>"</code> and every comma. Save, and run it again:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge1_python.py</code></pre></div><details class="inside"><summary>Look inside (for coders): how the file is read</summary><div class="block"><div class="bar"><span>bridge1_scoring.py</span></div><pre><code>def load_cases(path: Path) -&gt; list[dict]:
+    &quot;&quot;&quot;Read a JSON Lines file (one JSON object per line) into a list of dicts.&quot;&quot;&quot;
+    cases = []
+    for line in path.read_text(encoding=&quot;utf-8&quot;).splitlines():
+        if line.strip():                        # skip blank lines
+            cases.append(json.loads(line))      # JSON text -&gt; a Python dict
+    return cases</code></pre></div></details><div class="expected"><span class="lbl">Expected</span><code>7 tickets</code> at the top, and yours as line 7 of the mark sheet. A <code>JSONDecodeError</code> means a missing <code>"</code> or comma on your new line.</div></li><li class="step" id="score"><div class="head"><span class="num">3</span><h3>Mark it: right, wrong, a score</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The practice file compared each answer with the key and counted. Yours printed this (with your seventh ticket it has one more line):</p><div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre class="wrap"><code>MARK SHEET
+1. right: the key says bug, the model said bug  (The Export button on the reports page throws a 500 for paid users.)
+2. right: the key says feature-request, the model said feature-request  (Could you add a dark mode to the dashboard?)
+3. right: the key says billing, the model said billing  (I was charged twice for November.)
+4. right: the key says question, the model said question  (How do I download last month&#x27;s GST report?)
+5. WRONG: the key says bug, the model said billing  (Since yesterday the invoice PDF prints the wrong GST number.)
+6. WRONG: the key says question, the model said feature-request  (Is there a way to export reports to Excel?)
+SCORE: 4 right out of 6 (67%)
+Mix-ups (answer key -&gt; model): {&#x27;bug -&gt; billing&#x27;: 1, &#x27;question -&gt; feature-request&#x27;: 1}</code></pre></div><p>That is the whole idea of an eval: <b>an answer key, a marker, and a score</b>. The wrong ones are the useful ones: they tell you what to fix. Saturday's Lab 2 does exactly this with 20 tickets and a real model.</p><div class="words"><span class="lab">New words</span><b>eval</b> = marking a model's answers against an answer key<br><b>score</b> = how many it got right, out of how many</div><p><b>Your turn:</b> in <code>data/bridge1_cases.jsonl</code>, on line 5, change <code>"got": "billing"</code> to <code>"got": "bug"</code>. Save, and run again.</p><details class="inside"><summary>Look inside (for coders): how the score is counted</summary><div class="block"><div class="bar"><span>bridge1_scoring.py</span></div><pre><code>def score(cases: list[dict]) -&gt; dict:
+    &quot;&quot;&quot;How often was the model right? Returns the counts, a percentage and the mistakes.&quot;&quot;&quot;
+    right = 0
+    mistakes = {}                                       # &quot;expected -&gt; got&quot;: how many times
+    for case in cases:
+        if is_correct(case[&quot;expected&quot;], case[&quot;got&quot;]):
+            right += 1                                  # add one to right
+        else:
+            key = f&quot;{case[&#x27;expected&#x27;]} -&gt; {case[&#x27;got&#x27;]}&quot;
+            mistakes[key] = mistakes.get(key, 0) + 1    # 0 the first time this mistake is seen, then +1
+    if cases:
+        percent = round(100 * right / len(cases))
+    else:
+        percent = 0                                     # no cases: 0, not a crash
+    return {&quot;total&quot;: len(cases), &quot;right&quot;: right, &quot;percent&quot;: percent, &quot;mistakes&quot;: mistakes}</code></pre></div><p><code>right += 1</code> adds one to <code>right</code>. <code>mistakes.get(key, 0)</code> looks a mix-up up in a dict, and gives 0 the first time it's seen.</p></details><div class="expected"><span class="lbl">Expected</span>One more <code>right</code>, and <code>bug -&gt; billing</code> has gone from the mix-ups.</div></li><li class="step" id="pydantic"><div class="head"><span class="num">4</span><h3>A form that checks itself</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="day"><div class="lab">Every day</div><p>At a bank counter you don't write a letter; you fill in a form. The boxes say what's needed, some are tick-one-only, and the <b>clerk</b> hands it back if something's wrong.</p></div><div class="form"><p class="t">Ticket form</p><div class="r"><span class="l">category</span><span class="k">☐ bug</span><span class="k">☐ feature-request</span><span class="k">☐ question</span><span class="k on">☑ billing</span></div><div class="r"><span class="l">summary</span><span class="f">Charged twice for November</span></div></div><p>Here is that same form in Python. Two boxes, two lines:</p><table class="read"><tr><th>One box on the form</th><th>Read it aloud</th></tr><tr><td><code>category: Literal[&quot;bug&quot;, &quot;feature-request&quot;,
+                  &quot;question&quot;, &quot;billing&quot;]</code></td><td>a row of tick boxes: <b>one of these words</b>, nothing else</td></tr><tr><td><code>summary: str</code></td><td>a blank line: <b>any text</b> (<code>str</code> is short for “string”, meaning text)</td></tr></table><div class="words"><span class="lab">New words</span><b>class</b> = a blank form, described in Python<br><b>Pydantic</b> = the clerk: it checks a filled-in form and refuses a bad one</div><p>The practice file fills in two forms. The second has a typo, and the clerk refuses it:</p><div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre class="wrap"><code>1 validation error for Ticket
+category
+  Input should be &#x27;bug&#x27;, &#x27;feature-request&#x27;, &#x27;question&#x27; or &#x27;billing&#x27; [type=literal_error, input_value=&#x27;biling&#x27;, input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error</code></pre></div><p><b>Read it from the top:</b> one problem, on the form <code>Ticket</code>, in the box <code>category</code>. It should be one of the four words. It was <code>'biling'</code>.</p><p><b>Your turn:</b> open <code>bridge1_python.py</code>, find the line marked <code># CHANGE ME</code>, fix <code>"biling"</code> to <code>"billing"</code>, save and run again.</p><p>On Saturday the <b>model</b> fills in a form like this one, and the clerk checks it before your code uses it.</p><div class="expected"><span class="lbl">Expected</span><code>FORM 2 passed the checks: billing | Charged twice for November</code>.</div></li><li class="step" id="tests"><div class="head"><span class="num">5</span><h3>A test: a light switch for your code</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="day"><div class="lab">Every day</div><p>Press a light switch: the light comes on, or it doesn't. Same result every time, and free. That's a <b>test</b>. A school exam gives a <i>mark</i>, and you might get a different mark next time. That's an <b>eval</b>. A test checks <b>your code</b>; an eval checks <b>the model</b>.</p></div><p>This folder has six tests for the practice code. Run them:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run pytest tests/test_bridge1.py</code></pre></div><div class="block"><div class="bar"><span>What you&#x27;ll see (the end of it)</span></div><pre><code>collected 6 items
+
+tests\test_bridge1.py ......                                             [100%]
+
+============================== 6 passed in 0.16s ==============================</code></pre></div><p>Each dot is a test that passed. Now break one on purpose. Open <code>tests/test_bridge1.py</code>, find <code># CHANGE ME</code>, change <code>50</code> to <code>60</code>, save, and run the same command:</p><div class="block"><div class="bar"><span>What you&#x27;ll see (the last lines)</span></div><pre class="wrap"><code>E       assert 50 == 60
+
+tests\test_bridge1.py:32: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_bridge1.py::test_score_counts_and_gives_a_percent - assert ...
+========================= 1 failed, 5 passed in 0.24s =========================</code></pre></div><table class="read"><tr><th>The piece</th><th>Read it aloud</th></tr><tr><td><code>1 failed, 5 passed</code></td><td>one test failed; the other five still pass</td></tr><tr><td><code>assert 50 == 60</code></td><td>the test said “this must be 60”, and it was 50</td></tr></table><div class="words"><span class="lab">New words</span><b>test</b> = a check on your code: pass or fail, the same every time<br><b>assert</b> = “this must be true”<br><b>pytest</b> = the tool that runs every test for you</div><p>Put <code>50</code> back and run it once more.</p><details class="inside"><summary>Look inside (for coders): what a test looks like</summary><div class="block"><div class="bar"><span>tests/test_bridge1.py</span></div><pre><code>def test_different_labels_are_wrong():
+    assert not is_correct(&quot;bug&quot;, &quot;question&quot;)</code></pre></div></details><div class="expected"><span class="lbl">Expected</span><code>6 passed</code>, then <code>1 failed, 5 passed</code>, then <code>6 passed</code> again.</div></li><li class="step stretch" id="cells"><div class="head"><span class="num">6</span><h3>Run a file one piece at a time</h3><span class="tag">FOR CODERS</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>You don't need this: every lab runs with <code>uv run</code>. If you like, VS Code can run <code>bridge1_python.py</code> one piece at a time, because each <code># %%</code> line starts a <b>cell</b>:</p><ol><li>In VS Code open <b>Extensions</b> (<b>Ctrl+Shift+X</b>, or <b>Cmd+Shift+X</b> on a Mac), search for <b>Jupyter</b> (by Microsoft) and install it.</li><li>Open <code>bridge1_python.py</code> and click <b>Run Cell</b> above a <code># %%</code> line.</li><li>If VS Code asks which Python to use, pick the one in this folder's <code>.venv</code>.</li></ol><div class="expected"><span class="lbl">Expected</span>The cell's output appears in a panel on the right.</div></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>What is an answer key, and who writes it?</p><details class="answer"><summary>Answer</summary><p>The right answer for each case, decided by a person before the model sees it.</p></details></li><li><p>The model got 4 of 6. Which tickets do you look at first?</p><details class="answer"><summary>Answer</summary><p>The two it got wrong. They tell you what to fix; the right ones don't.</p></details></li><li><p>Pydantic says <code>category</code>: <code>Input should be 'bug', 'feature-request', 'question' or 'billing' … input_value='biling'</code>. What's wrong?</p><details class="answer"><summary>Answer</summary><p>The value in the <code>category</code> box isn't one of the four allowed words: it's a typo for <code>billing</code>. The clerk refused the form.</p></details></li><li><p>Light switch or school exam: which is a test, and which is an eval?</p><details class="answer"><summary>Answer</summary><p>The light switch is a test: pass or fail, the same every time, and it checks your code. The exam is an eval: a mark out of many, it can change a little, and it checks the model.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary>“'upstream' does not appear to be a git repository”</summary><p>You haven't done the Week 1 hand-in steps yet. Use <code>git pull --no-rebase --no-edit</code> instead.</p></details><details><summary><code>git pull</code> says your local changes would be overwritten</summary><p>You changed a course file. Put your change aside, pull, then bring it back:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git stash
+git pull --no-rebase --no-edit upstream main
+git stash pop</code></pre></div></details><details><summary><code>ModuleNotFoundError: No module named 'bridge1_scoring'</code>, or pytest finds no tests</summary><p>You're in the wrong folder. Open <code>week2-structure-and-measure</code> itself in VS Code, or <code>cd</code> into it, and run the command again.</p></details><details><summary><code>ModuleNotFoundError: No module named 'pydantic'</code></summary><p>You ran <code>python</code> instead of <code>uv run</code>. Use <code>uv run bridge1_python.py</code> and <code>uv run pytest</code>.</p></details><details><summary><code>json.decoder.JSONDecodeError</code> after adding your ticket</summary><p>Your new line isn't valid JSON. Check for double quotes (not single ones) around every label and text, a comma between pairs, and the curly braces at each end. The error names the place.</p></details>
+<div class="box"><h3>When you're stuck</h3><p>Send three things in the group: the command you ran, the <b>last line</b> of the error, and what you expected to happen. Never post a screenshot that shows your <code>.env</code> file or your key.</p></div><div class="box"><h3>Go deeper (all free, all official)</h3><ul><li><a href="https://jsonlines.org/">JSON Lines</a>: one JSON value per line, and why logs and eval sets use it</li><li><a href="https://docs.pydantic.dev/latest/concepts/models/">Pydantic: models</a>: classes as forms that check themselves</li><li><a href="https://docs.pytest.org/en/stable/getting-started.html">pytest: get started</a>: your first tests</li><li><a href="https://docs.python.org/3/tutorial/datastructures.html">Python tutorial, chapter 5</a>: for coders: lists and dicts in depth</li></ul></div>
+<div class="next"><span><b>Done?</b> Post “Bridge 1 done” in the group, or the step number that stopped you. The labs and the setup check arrive in this folder on Thursday 3 December.</span><span class="links"><a href="index.html">Week 2 home</a></span></div>
+<footer><span>AI Engineering Programme · Week 2 · Bridge 1. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>

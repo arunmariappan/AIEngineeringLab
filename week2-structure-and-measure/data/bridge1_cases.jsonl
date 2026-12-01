@@ -1,0 +1,6 @@
+{"id": 1, "ticket": "The Export button on the reports page throws a 500 for paid users.", "expected": "bug", "got": "bug"}
+{"id": 2, "ticket": "Could you add a dark mode to the dashboard?", "expected": "feature-request", "got": "feature-request"}
+{"id": 3, "ticket": "I was charged twice for November.", "expected": "billing", "got": "billing"}
+{"id": 4, "ticket": "How do I download last month's GST report?", "expected": "question", "got": "question"}
+{"id": 5, "ticket": "Since yesterday the invoice PDF prints the wrong GST number.", "expected": "bug", "got": "billing"}
+{"id": 6, "ticket": "Is there a way to export reports to Excel?", "expected": "question", "got": "feature-request"}

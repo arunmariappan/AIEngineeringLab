@@ -1,0 +1,20 @@
+[project]
+name = "week2-structure-and-measure"
+version = "0.1.0"
+description = "AI Engineering Programme - Week 2 labs: structured outputs, Pydantic and evals"
+requires-python = ">=3.10"
+# Keep in step with requirements.txt (the pip fallback).
+dependencies = [
+    "anthropic>=2.6,<3",
+    "python-dotenv>=1.0",
+    "pydantic>=2.11,<3",     # the form checker (anthropic needs it too)
+    "pytest>=8",             # runs the tests in tests/
+    "ipykernel>=6.29",       # lets VS Code run the labs one "# %%" cell at a time
+]
+
+[tool.uv]
+package = false   # a folder of lab scripts, not an installable package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]    # so tests can import the files in this folder
