@@ -1,0 +1,14 @@
+# reports-service production config
+# last changed: 2026-11-02 by karthik (cluster move)
+service: reports-service
+namespace: rpt-prod
+port: 8443
+database:
+  primary: reports-db
+  export_reads_from: reports-db-replica-2
+  password: ${REPORTS_DB_PASSWORD}   # injected from the vault at deploy time
+exports:
+  max_rows_per_file: 48000
+  formats: [csv, xlsx, pdf]
+  pdf_fonts: [NotoSans, NotoSansKannada]
+feature_flags_from: flagpole

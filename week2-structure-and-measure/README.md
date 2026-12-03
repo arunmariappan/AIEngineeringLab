@@ -2,22 +2,30 @@
 
 Model: `claude-haiku-5-5` · Session 2 · Saturday 5 December 2026, 10:00–13:00
 
-On Saturday the model stops writing paragraphs and starts **filling in forms** (structured outputs, checked by Pydantic), and you **count how often it's right** (your first eval). You also start the six-week project, *The Undocumented Handover*, and commit the score that every later week has to beat.
+**In plain words: make it fill in a form, check the form, keep score.** Last week the model wrote you letters. This week you hand it a form (structured outputs, checked by Pydantic), you mark its work against an answer key (your first eval), and you sit the six-week project's first exam, closed book.
 
 ## Before Saturday
 1. **Get this folder:** `git pull --no-rebase --no-edit upstream main` (haven't done the Week 1 hand-in steps yet? leave out `upstream main`).
-2. **Bridge 1:** open `exercises/bridge1.html`. An answer key, a mark sheet, a form that checks itself and a test, using `bridge1_python.py`. You run, read and change a word; you don't write code. No key needed. About 40 minutes.
-3. **Never programmed before?** Week 1's Bridge 0 is enough for Bridge 1. *Python from zero* lessons 8–12 (Week 1 folder) help if you want to look inside the code.
-4. **Week 1 checkpoint** is due **Fri 4 Dec, 8 pm** (Week 1's `exercises/handin.html`).
+2. **Bridge 1:** `exercises/bridge1.html`. About 40 minutes, no key needed, no code to write.
+3. **Setup check:** `exercises/setup.html`. Copy your `.env` across from the Week 1 folder, then `uv run week2_check.py`.
+4. **Want the whole week with no code?** `exercises/forms-checks-marks.html`.
+5. **Week 1 checkpoint** is due **Fri 4 Dec, 8 pm**.
 
-The labs, the setup check and their step-by-step pages arrive in this folder on **Thursday 3 December**.
+## On Saturday
+| Lab | Run | You change |
+|---|---|---|
+| 1 · The model fills in a form | `uv run triage.py` (the blank form, free), then `uv run lab1_structured_triage.py` | one ticket of your own; one character in `ticket_form.py` (delete the `#` on the last line); one line of English in `prompts/triage_ticket.md` |
+| 2 · Mark the model's work | `uv run lab2_triage_eval.py` | the instructions in `prompts/triage_ticket.md` (v2); the blanks in `EVAL-NOTES.md` |
+| 3 · Your baseline | `uv run lab3_handover_baseline.py` | the instructions in `prompts/handover_answer.md` (v2); `False` to `True` on one line |
 
-## Run Bridge 1
-```
-uv run bridge1_python.py
-uv run pytest tests/test_bridge1.py
-```
-The first run installs this week's packages (`pydantic`, `pytest`, `ipykernel`), so it takes a minute. No uv? `python -m venv .venv`, activate it, `pip install -r requirements.txt`, then `python bridge1_python.py` and `python -m pytest`.
+Tests, with no key and no cost: `uv run pytest`. It says `17 passed, 1 skipped` before Lab 1's change and `18 passed` after it.
 
-## Step-by-step pages
-Open `exercises/index.html` in your browser.
+## Which files do I open?
+- **You open these:** `ticket_form.py`, the three `lab….py` files, `prompts/`, `data/LABELS.md`, `EVAL-NOTES.md`, `specs/handover_spec.md`.
+- **ENGINE ROOM (can stay closed):** `triage.py`, `evalkit.py`, `handover_answer.py`, `common.py`, `bridge1_scoring.py`.
+- **For coders:** `demo_retry.py`, `stretch_llm_judge.py`, `tests/`.
+
+## Step by step
+Open `exercises/index.html` in your browser: the run-sheet, a page for every lab, and your checkpoint (due **Fri 11 Dec, 8 pm**).
+
+No uv? `python -m venv .venv`, activate it, `pip install -r requirements.txt`, then `python` instead of `uv run`.

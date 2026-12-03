@@ -1,0 +1,8 @@
+# API gateway rate limits
+# last changed: 2026-07-15 by karthik
+shop_integrations:
+  requests_per_minute: 120     # per shop API key. One key per shop, never one key for a whole chain.
+dashboard_users:
+  requests_per_minute: 600
+exports:
+  concurrent_per_shop: 2

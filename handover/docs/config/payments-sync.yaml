@@ -1,0 +1,12 @@
+# payments-sync production config
+# last changed: 2026-09-24 by sneha (after PM-2026-09)
+service: payments-sync
+schedule: "*/20 * * * *"      # every 20 minutes (every 30 until Sept 2026)
+source:
+  partner: PaySetu
+  sftp_host: sftp.paysetu.example
+  sftp_path: /outbound/billbandi/
+landing_bucket: bb-settlements-raw
+region: ap-south-1
+reconcile:
+  mismatch_threshold_inr: 500   # per shop per day: below it we auto-adjust, above it we raise a ticket
