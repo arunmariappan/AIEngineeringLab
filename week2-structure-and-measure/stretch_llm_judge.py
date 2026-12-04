@@ -9,7 +9,7 @@ Before you trust it: judge five summaries yourself first, then compare. If you a
 often, fix the rubric before you believe its numbers.
 
 Run Lab 2 first, then:   uv run stretch_llm_judge.py
-About 20 Sonnet calls: roughly 5 to 10 cents.
+About 20 Sonnet calls: about 3 cents.
 """
 import json
 from pathlib import Path

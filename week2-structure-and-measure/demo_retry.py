@@ -10,6 +10,10 @@ import triage
 
 TICKET = "Printer and scanner both stopped at 7 pm. I have a queue of customers and I can't print a single bill!!"
 RULE = 4            # words allowed in the summary (the real rule is 10)
+# The prompt and the form still say 10 words, so the note must say which rule wins. Without this line, in our test the
+# model sent the same form back three times; with it, any of three endings: fixed on try 2, on try 3, or a person.
+FIX_IT = ("This rule wins over anything the form or the instructions said. "
+          "Fix that box, keep the others as they were, and send the whole form again.")
 
 
 def triage_with_retry(ticket_text: str, tries: int = 3) -> dict:
@@ -31,7 +35,7 @@ def triage_with_retry(ticket_text: str, tries: int = 3) -> dict:
         print(f"THE CLERK:          sent back with a note: {note}\n")
         messages += [
             {"role": "assistant", "content": result["raw"]},
-            {"role": "user", "content": f"That form broke a rule:\n{note}\nSend the corrected form."},
+            {"role": "user", "content": f"That form broke a rule:\n{note}\n{FIX_IT}"},
         ]
     print("Still not right after the retries: a person takes over.")
     return result
