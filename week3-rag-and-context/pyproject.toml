@@ -1,0 +1,18 @@
+[project]
+name = "week3-rag-and-context"
+version = "0.1.0"
+description = "AI Engineering Programme - Week 3: search, RAG and context"
+requires-python = ">=3.10"
+# Keep in step with requirements.txt (the pip fallback). Thursday 10 Dec adds this week's tools
+# (the Claude and Voyage clients, Chroma, bm25s, Gradio); Bridge 2 needs nothing beyond Python itself.
+dependencies = [
+    "pytest>=8",             # runs the tests in tests/
+    "ipykernel>=6.29",       # lets VS Code run a file one "# %%" cell at a time
+]
+
+[tool.uv]
+package = false   # a folder of lab scripts, not an installable package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]    # so tests can import the files in this folder
