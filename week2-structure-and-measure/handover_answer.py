@@ -1,4 +1,5 @@
-"""ENGINE ROOM: the project app, Week 2 version. You don't need to open this file; its prompt is in
+"""ENGINE ROOM: the project app, Week 2 version. You don't need it to run the labs;
+the page "How the code works" explains the marking of its answers. Its prompt is in
 prompts/handover_answer.md. It answers one question about BillBandi (The Undocumented Handover).
 
 This week the model gets NO documents. It's "closed book", and its score is the baseline: what the

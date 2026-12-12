@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1: how the code works</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.part{font:400 22px/1.25 Georgia,serif;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--teal-g)}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .s{flex:1 1 130px;border:1px solid var(--rule);background:var(--band);padding:8px 10px;font-size:15px}
+.flow .s b{display:block;color:var(--teal)}
+.flow .a{align-self:center;color:var(--muted);font-weight:700}
+.flowlab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:14px 0 0}
+
+table.read td:first-child{width:55%}
+table.read td:first-child code{display:block;font-size:13.5px;line-height:1.5;background:none;padding:0}
+table.read td:first-child code .l{display:block;text-indent:-4ch}
+@media (max-width:520px){.next .links{white-space:normal}}
+.where{font-size:14.5px;color:var(--muted);margin:0 0 8px}
+.where code{font-size:14px}
+.mini{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin:16px 0 0}
+.py{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:14px}
+</style></head>
+<body data-guide="aie-w1-code" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 1</a> · How the code works</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Week 1 · After class · about 35 min</div>
+<h1>How the code works</h1><p class="lede">In Week 1 you called a model, read its receipt and put a prompt in a file. This page goes back to that Python and explains it, a few lines at a time. Every later week is built from these pieces.</p>
+<ul class="meta"><li><b>You need</b>nothing to read it; your class key to run it</li><li><b>Cost</b>about $0.0003</li><li><b>Code</b>55 lines, in 8 pieces, read from the real files</li></ul>
+<p class="flowlab">One call, start to finish</p><div class="flow"><div class="s"><b>1 · get ready</b>the key and the client</div><span class="a">→</span><div class="s"><b>2 · count</b>tokens in</div><span class="a">→</span><div class="s"><b>3 · call</b>question out, reply back</div><span class="a">→</span><div class="s"><b>4 · open it</b>text and receipt</div><span class="a">→</span><div class="s"><b>5 · price it</b>tokens × price</div></div><div class="box"><h3>Run it while you read</h3><p><code>look_inside.py</code> runs pieces 1 to 7 and prints the value each one makes. It uses the same functions as your labs:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cd week1-llm-foundations
+uv run look_inside.py</code></pre></div><p>Or open it in VS Code and press <b>Run Cell</b> above each <code># %%</code> line, one step at a time, from the top.</p></div><div class="box"><h3>Five shapes of Python you'll see all over this page</h3><table class="read"><tr><th>The shape</th><th>Read it as</th></tr><tr><td><code>def ask(prompt: str, effort: str = &quot;low&quot;):</code></td><td>A recipe called <i>ask</i>. It needs a prompt (text) and an effort; if you don't give an effort, it's <i>low</i>. <code>: str</code> is a label for people: “this is text”.</td></tr><tr><td><code>rate[&quot;input&quot;]</code></td><td>A dictionary: the value under the label <i>input</i>.</td></tr><tr><td><code>message.usage</code></td><td>The dot means “the part called”: the reply's part called <i>usage</i>.</td></tr><tr><td><code>f&quot;run {run}&quot;</code></td><td>A text with a blank. Python puts the value of <i>run</i> where the braces are.</td></tr><tr><td><code>[line for line in lines if line]</code></td><td>A loop written in one line: go through the lines, keep the ones that aren't empty, make a list.</td></tr></table><p>Two things are left out below: the description in triple quotes at the top of each function, and the notes after a <code>#</code> at the end of a line. Open the file to read those.</p></div>
+
+<h2>The pieces, in the order they run</h2>
+<ol class="steps"><li class="step" id="ready"><div class="head"><span class="num">1</span><h3>Getting ready: the key and the client</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> before anything else, the program needs your key and a way to make calls.</p><p class="where"><code>lab1_first_call.py</code>, line 9: <code>the top of the file</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">from anthropic import Anthropic</span></code></td><td>Borrow a ready-made tool: Anthropic's library, which knows how to talk to the API.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">from dotenv import load_dotenv</span></code></td><td>And a small one that reads <code>.env</code> files.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">load_dotenv()</span></code></td><td>Read the <code>.env</code> file in this folder. Your key is now in the computer's memory, not in the code.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">client = Anthropic()</span></code></td><td>Make a <i>client</i>: the thing that makes the calls. It picks the key up by itself.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">MODEL = &quot;claude-haiku-5-5&quot;</span></code></td><td>The model's name, in one place. Change it here and it changes everywhere.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>Step 1 of look_inside.py</span></div><pre><code>1 · THE KEY
+  loaded from .env, and not printed here</code></pre></div><p>A key is a password with a bill attached, so the program says only that it's there.</p><p class="mini">Try it</p><p>In <code>lab1_first_call.py</code>, change the model's name to <code>claude-haiku-9</code> and run it. Read the last line of the error: the API says it doesn't know that model. Change it back.</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l11">imports</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l03">variables</a></p></li><li class="step" id="count"><div class="head"><span class="num">2</span><h3>Counting tokens</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> you pay by the token, so it helps to know how many a text has before you send it.</p><p>One text, counted:</p><p class="where"><code>tokens_minilab.py</code>, line 25: <code>count()</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">result = client.messages.count_tokens(</span></code></td><td>Ask the API to count, not to answer. This is free.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">model=MODEL,</span></code></td><td>Each model cuts text its own way, so say which one.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: text}],</span></code></td><td>The text to count, packed as a message.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">)</span></code></td><td>That's the whole request.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">return result.input_tokens</span></code></td><td>Hand back the number.</td></tr></table><p>Then the same for four languages:</p><p class="where"><code>tokens_minilab.py</code>, line 33: <code>the loop</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">baseline = count(SENTENCES[&quot;English&quot;])</span></code></td><td>Count English first. It's what the others are compared with.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(f&quot;{&#x27;language&#x27;:&lt;10}{&#x27;chars&#x27;:&gt;7}{&#x27;tokens&#x27;:&gt;8}{&#x27;vs English&#x27;:&gt;12}&quot;)</span></code></td><td>The table's heading. <code>:&lt;10</code> means “left side, 10 letters wide”, so the columns line up.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">for language, sentence in SENTENCES.items():</span></code></td><td>Take the languages one by one: the name and its sentence.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">tokens = count(sentence)</span></code></td><td>Count this one.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">print(f&quot;{language:&lt;10}{len(sentence):&gt;7}{tokens:&gt;8}{tokens / baseline:&gt;11.1f}x&quot;)</span></code></td><td>Print a row. <code>tokens / baseline</code> is “how many times English”.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>Step 2 of look_inside.py (a real run, 13 Dec)</span></div><pre class="wrap"><code>2 · THE QUESTION, COUNTED
+  148 characters, 73 tokens</code></pre></div><p class="mini">Try it</p><p>Change <code>QUESTION</code> in <code>look_inside.py</code> to the same question in your own language. How many tokens now?</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l10">functions</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l09">loops</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l07">dictionaries</a></p></li><li class="step" id="call"><div class="head"><span class="num">3</span><h3>One call to the model</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> send a question, wait, get a reply. Everything in this course is built on these lines.</p><p>One question, one call:</p><p class="where"><code>lab1_first_call.py</code>, line 28: <code>ask()</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">started = time.perf_counter()</span></code></td><td>Start the stopwatch.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">message = client.messages.create(</span></code></td><td>The call. Your program waits here until the reply is back.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">model=MODEL,</span></code></td><td>Which model.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">max_tokens=1024,</span></code></td><td>The most it may write, thinking included. A ceiling, not a target.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">output_config={&quot;effort&quot;: effort},</span></code></td><td>How hard it should think: low, medium or high.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}],</span></code></td><td>The conversation: here, one message from you. <code>role</code> says who is speaking.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">)</span></code></td><td>The request ends here.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">seconds = time.perf_counter() - started</span></code></td><td>Stop the stopwatch.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">return text_of(message), message, seconds</span></code></td><td>Hand back three things: the text, the whole reply, and the time.</td></tr></table><p>Lab 1 ran it three times, to see whether the answer changes:</p><p class="where"><code>lab1_first_call.py</code>, line 45: <code>Part 1</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">for run in range(1, 4):</span></code></td><td>Do this three times: run 1, run 2, run 3. (It stops before 4.)</td></tr><tr><td><code><span class="l" style="padding-left:8ch">answer, _, _ = ask(tagline)</span></code></td><td>Ask the same thing. Keep the text; <code>_</code> means “I don't need this one”.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">print(f&quot;--- run {run} ---\n{answer}\n&quot;)</span></code></td><td>Show it.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>Step 3 of look_inside.py (a real run, 13 Dec)</span></div><pre class="wrap"><code>3 · ONE CALL
+  Let t be teas and c be coffees: t + c = 13 and 15t + 25c = 245.
+
+Substituting t = 13 − c: 15(13 − c) + 25c = 245 → 195 + 10c = 245 → c = 5.
+
+They bought **5 coffees**.
+  it took 0.9 seconds</code></pre></div><p>It was told “answer in one line”, and it showed its working anyway. An instruction is a request, not a rule. That's why Week 2 starts checking.</p><p class="mini">Try it</p><p>In step 3 of <code>look_inside.py</code>, change <code>ask(QUESTION)</code> to <code>ask(QUESTION, "high")</code>. Compare the seconds and the output tokens.</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l10">functions</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l07">dictionaries</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l09">loops</a></p></li><li class="step" id="reply"><div class="head"><span class="num">4</span><h3>Opening the reply</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> the reply isn't just text. It's an object with blocks, a reason for stopping, and a receipt.</p><p>Getting the answer out takes one line:</p><p class="where"><code>lab1_first_call.py</code>, line 24: <code>text_of()</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">return &quot;&quot;.join(block.text for block in message.content if block.type == &quot;text&quot;)</span></code></td><td>The reply is a list of blocks. Keep the ones whose type is <i>text</i>, and join them. The first block may be the model's thinking, so never just take the first.</td></tr></table><p>And the receipt is in the same reply:</p><p class="where"><code>lab2_cost.py</code>, line 54: <code>the receipt</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">usage = message.usage</span></code></td><td>The receipt that comes with every reply.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">thinking = usage.output_tokens_details.thinking_tokens if usage.output_tokens_details else 0</span></code></td><td>How many of the output tokens were thinking. If the reply doesn't say, count 0.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>Step 4 of look_inside.py (a real run, 13 Dec)</span></div><pre class="wrap"><code>4 · THE REPLY, OPENED UP
+  a block of type: text
+  stop_reason: end_turn
+  tokens in: 73 · tokens out: 93</code></pre></div><p>This time there's only a text block: at low effort the model didn't stop to think. On a harder question, or with more effort, a thinking block can come first.</p><p class="mini">Try it</p><p>At the end of step 4, add <code>print(message)</code>. It's long, but you can now find the text, the <code>stop_reason</code> and the <code>usage</code> in it.</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l06">lists</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l09">loops</a>. <code>a if test else b</code> is “a when the test is true, otherwise b”</p></li><li class="step" id="price"><div class="head"><span class="num">5</span><h3>The price of a call</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> turn the receipt into money.</p><p>First the price list:</p><p class="where"><code>lab2_cost.py</code>, line 27: <code>PRICES</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">PRICES = {</span></code></td><td>The price list, as a dictionary.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">&quot;standard&quot;: {&quot;input&quot;: 0.10, &quot;output&quot;: 0.50},</span></code></td><td>Normal prices, in dollars per million tokens.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">&quot;long&quot;:     {&quot;input&quot;: 0.50, &quot;output&quot;: 2.50},</span></code></td><td>Five times as much, when the prompt is over 100,000 tokens.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">}</span></code></td><td>End of the list.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">LONG_PROMPT_THRESHOLD = 100_000</span></code></td><td>Where the jump happens: the 100K cliff.</td></tr></table><p>Then the sum you did by hand in Topic 5:</p><p class="where"><code>lab2_cost.py</code>, line 42: <code>cost_usd()</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">tier = &quot;long&quot; if input_tokens &gt; LONG_PROMPT_THRESHOLD else &quot;standard&quot;</span></code></td><td>Is the prompt over the cliff? Then “long”, otherwise “standard”.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">rate = PRICES[tier]</span></code></td><td>Take that row of the price list.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">return (input_tokens / 1_000_000) * rate[&quot;input&quot;] + (output_tokens / 1_000_000) * rate[&quot;output&quot;]</span></code></td><td>Tokens ÷ a million × the price, for what went in, plus the same for what came out.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>A real receipt, priced (Arun&#x27;s Lab 2 run)</span></div><pre><code>(35 in x $0.10  +  310 out x $0.50) / 1,000,000  =  $0.000159</code></pre></div><p>Most of that is the answer, not the question. And the cliff, with the same 310-token answer:</p><div class="block"><div class="bar"><span>Just under and just over 100,000 tokens</span></div><pre><code>cost_usd(99000, 310) = 0.0101
+cost_usd(101000, 310) = 0.0513</code></pre></div><p>2,000 tokens more in the prompt, and the call costs about five times as much. Step <b>5</b> of <code>look_inside.py</code> prices your own call.</p><p class="mini">Try it</p><p>Work out your own call by hand: input tokens × 0.10 ÷ 1,000,000, plus output tokens × 0.50 ÷ 1,000,000. Does it match step 5?</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l05">numbers</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l07">dictionaries</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l08">if</a>. <code>100_000</code> is 100000; the line only helps you read it</p></li><li class="step" id="prompt"><div class="head"><span class="num">6</span><h3>A prompt from a file</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> keep the instructions out of the code, with a version, so a change can be reviewed like any other change.</p><p class="where"><code>lab3_prompt_as_spec.py</code>, line 24: <code>load_prompt()</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">lines = PROMPT_FILE.read_text(encoding=&quot;utf-8&quot;).splitlines()</span></code></td><td>Open the prompt file and cut it into lines.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">body = &quot;\n&quot;.join(line for line in lines if not line.startswith(&quot;#&quot;))</span></code></td><td>Keep every line that doesn't start with <code>#</code>. So the version, owner and date never reach the model.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">for key, value in values.items():</span></code></td><td>For each blank we were given (here only <code>ticket</code>)...</td></tr><tr><td><code><span class="l" style="padding-left:8ch">body = body.replace(&quot;{&quot; + key + &quot;}&quot;, value)</span></code></td><td>...put the real text where <code>{ticket}</code> stood.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">return body</span></code></td><td>The finished prompt, ready to send.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>The end of the prompt, with its blank filled in (step 6)</span></div><pre><code>If the ticket doesn&#x27;t contain enough information for a field, write &quot;unknown&quot;
+rather than guessing.
+
+&lt;ticket&gt;
+The Export button throws a 500 for every paid user.
+&lt;/ticket&gt;</code></pre></div><p class="mini">Try it</p><p>Add the line <code># a note to myself</code> near the top of <code>prompts/extract_ticket.md</code> and run step 6 again, printing the whole prompt with <code>print(prompt)</code>. Is your note in it? Then remove it.</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l12">files</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l04">strings</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l09">loops</a></p></li><li class="step" id="memory"><div class="head"><span class="num">7</span><h3>Why it forgets, and how a chat remembers</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> the model keeps nothing between calls. A chat app “remembers” by sending the whole conversation again, every time.</p><p class="where"><code>demo_memory.py</code>, line 45: <code>the demo</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">history = first + [</span></code></td><td>Start a list with your first message, and add two more:</td></tr><tr><td><code><span class="l" style="padding-left:8ch">{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply},</span></code></td><td>what the model said in call 1,</td></tr><tr><td><code><span class="l" style="padding-left:8ch">{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: QUESTION},</span></code></td><td>and your new question.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">]</span></code></td><td>Three messages, in order.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(&quot;Call 3 - the same question, but this time we send the conversation too:&quot;)</span></code></td><td>A heading.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(f&quot;  {ask(history)}\n&quot;)</span></code></td><td>Send all three. Now it knows your name, because your name is in the list.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>Step 7 of look_inside.py (a real run, 13 Dec)</span></div><pre class="wrap"><code>7 · MEMORY
+  sending 1 message:  I don&#x27;t know your name. I don&#x27;t have access to any information about you beyond what you&#x27;ve shared in this conversation, and you haven&#x27;t told me your name yet.
+
+If you&#x27;d like me to use it, just tell me what it is. Or if you&#x27;re asking about something else, like a name associated with an account you&#x27;re logged into, I wouldn&#x27;t be able to see that from here.
+  sending 3 messages: Your name is Priya, and you mentioned that you look after the payments service.</code></pre></div><p>This list of messages is what Week 4's agent is made of, too.</p><p class="mini">Try it</p><p>In step 7, change Priya to your own name, only in <code>hello</code>. Which of the two answers changes?</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l06">lists</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l07">dictionaries</a></p></li><li class="step" id="save"><div class="head"><span class="num">8</span><h3>Extra: saving the receipt</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>What it's for:</b> a number on the screen is gone when you close the window. A file can be committed, and compared next week.</p><p class="where"><code>lab2_cost.py</code>, line 81: <code>the last lines</code></p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">RESULTS_FILE.parent.mkdir(exist_ok=True)</span></code></td><td>Make the <code>results</code> folder if it isn't there yet.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">RESULTS_FILE.write_text(</span></code></td><td>Write this text to the file, replacing what was there:</td></tr><tr><td><code><span class="l" style="padding-left:8ch">f&quot;Week 1 cost receipt - {datetime.now():%Y-%m-%d %H:%M}\n\n&quot;</span></code></td><td>a heading with today's date and time,</td></tr><tr><td><code><span class="l" style="padding-left:8ch">+ &quot;\n&quot;.join(receipt) + &quot;\n\nAnswer:\n&quot; + text_of(message) + &quot;\n&quot;,</span></code></td><td>then the receipt's lines, then the answer.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">encoding=&quot;utf-8&quot;,</span></code></td><td><code>utf-8</code> keeps ₹, Kannada and Hindi intact.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">)</span></code></td><td>Done. The file is in <code>results/</code>.</td></tr></table><p class="mini">What it looks like</p><div class="block"><div class="bar"><span>The start of results/week1_cost.txt (Arun&#x27;s run, 27 Nov)</span></div><pre><code>Week 1 cost receipt - 2026-11-27 22:29
+
+question       : Summarise the CAP theorem for a backend engineer in 3 bullet points.
+model, effort  : claude-haiku-5-5, low
+input tokens   : 35
+output tokens  : 310   (output costs 5x input)
+  of which thinking: 0   (you pay for thinking too)
+cost this call : $0.000159</code></pre></div><p>Open your own <code>results/week1_cost.txt</code> from Lab 2 and match each part to a line above.</p><p class="mini">Try it</p><p>Run <code>lab2_cost.py</code> twice and look at the file after each run. The second run replaced the first. Week 2 keeps every version instead.</p><p class="py"><b>Python used here:</b> <a href="../../week1-llm-foundations/exercises/python-basics.html#l12">files</a> · <a href="../../week1-llm-foundations/exercises/python-basics.html#l04">strings</a></p></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>Your key isn't written anywhere in <code>lab1_first_call.py</code>. So where does the client get it?</p><details class="answer"><summary>Answer</summary><p>From the <code>.env</code> file. <code>load_dotenv()</code> reads it into memory, and the client picks it up.</p></details></li><li><p>Why does <code>text_of()</code> check each block's type?</p><details class="answer"><summary>Answer</summary><p>A reply is a list of blocks, and the first may be thinking. Taking the first one would sometimes give you no answer.</p></details></li><li><p>You send the model “What's my name?” and nothing else. What does it need to answer?</p><details class="answer"><summary>Answer</summary><p>The earlier messages, sent again in the same list. It keeps nothing between calls.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary><code>STOP: no key found…</code> at step 1</summary><p>Put your class key in <code>.env</code> in this folder, as <code>ANTHROPIC_API_KEY=…</code>, and save the file. <a href="setup.html">The setup page</a> shows how.</p></details><details><summary>“No such file or directory: look_inside.py”</summary><p>You don't have the new file yet. In your course folder, run:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git pull --no-rebase --no-edit upstream main</code></pre></div></details>
+<div class="box"><h3>Go deeper</h3><ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Claude: the Messages API</a>: the call in piece 3, and conversations with several messages</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Claude: token counting</a>: piece 2</li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude: pricing</a>: the price list in piece 5</li><li><a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python&#x27;s own tutorial: functions</a>: what <code>def</code> and <code>return</code> do</li></ul></div>
+<div class="next"><span><b>Next:</b> <a href="../../week2-structure-and-measure/exercises/how-the-code-works.html">Week 2's code</a>.</span><span class="links"><a href="build-spec-first.html">← Build</a> · <a href="index.html">Week 1 home</a> · <a href="handin.html"><b>Hand in →</b></a></span></div>
+<footer><span>AI Engineering Programme · Week 1 · How the code works. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>

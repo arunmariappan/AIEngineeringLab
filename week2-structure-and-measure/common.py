@@ -1,4 +1,5 @@
-"""ENGINE ROOM: helpers every Week 2 lab shares. You don't need to open this file.
+"""ENGINE ROOM: helpers every Week 2 lab shares. You don't need it to run the labs;
+the page "How the code works" explains the parts that matter.
 
 You met all three in Week 1; here they live in one place.
 

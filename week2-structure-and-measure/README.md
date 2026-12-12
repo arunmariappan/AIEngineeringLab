@@ -22,6 +22,7 @@ Tests, with no key and no cost: `uv run pytest`. It says `17 passed, 1 skipped` 
 
 ## Which files do I open?
 - **You open these:** `ticket_form.py`, the three `lab….py` files, `prompts/`, `data/LABELS.md`, `EVAL-NOTES.md`, `specs/handover_spec.md`.
+- **READ THE CODE:** `uv run look_inside.py` prints every step of one ticket, from form to mark; the page *How the code works* explains the Python line by line.
 - **ENGINE ROOM (can stay closed):** `triage.py`, `evalkit.py`, `handover_answer.py`, `common.py`, `bridge1_scoring.py`.
 - **For coders:** `demo_retry.py`, `stretch_llm_judge.py`, `tests/`.
 

@@ -1,4 +1,6 @@
-"""ENGINE ROOM: the triage app. You don't need to open this file; the form you change is in ticket_form.py.
+"""ENGINE ROOM: the triage app. You don't need it to run the labs;
+the page "How the code works" explains the parts that matter. The form you change is in
+ticket_form.py.
 
 (Coders: the part to read is fill_form. Every reply passes two gates before your code uses it:
    gate 1 · shape: the API makes the reply fit the form (the right boxes, only the allowed words);

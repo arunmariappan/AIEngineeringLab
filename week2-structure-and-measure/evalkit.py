@@ -1,4 +1,5 @@
-"""ENGINE ROOM for Labs 2 and 3. You don't need to open this file.
+"""ENGINE ROOM for Labs 2 and 3. You don't need it to run the labs;
+the page "How the code works" explains the parts that matter.
 
 It sits the exam (run), marks it (the graders), prints the mark sheet, and saves every run.
 (Coders: read the two graders, grade_triage and grade_answer; they're a few lines each.)
