@@ -1,0 +1,19 @@
+[project]
+name = "week4-agents-and-tools"
+version = "0.1.0"
+description = "AI Engineering Programme - Week 4: an agent, its tools and its limits"
+requires-python = ">=3.11"
+# Keep in step with requirements.txt (the pip fallback). Friday 18 Dec adds this week's tools (the Claude client and
+# MCP); Bridge 3 needs only httpx, to call a web service.
+dependencies = [
+    "httpx>=0.27",           # calls a web service (Bridge 3)
+    "pytest>=8",             # runs the tests in tests/
+    "ipykernel>=6.29",       # lets VS Code run a file one "# %%" cell at a time
+]
+
+[tool.uv]
+package = false   # a folder of lab scripts, not an installable package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]    # so tests can import the files in this folder

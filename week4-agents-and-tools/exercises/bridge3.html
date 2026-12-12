@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge 3: calling a web service, and the Python an agent needs</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .s{flex:1 1 130px;border:1px solid var(--rule);background:var(--band);padding:8px 10px;font-size:15px}
+.flow .s b{display:block;color:var(--teal)}
+.flow .a{align-self:center;color:var(--muted);font-weight:700}
+.flowlab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:14px 0 0}
+
+table.read td:first-child{width:55%}
+table.read td:first-child code{display:block;font-size:13.5px;line-height:1.5;background:none;padding:0}
+table.read td:first-child code .l{display:block;text-indent:-4ch}
+@media (max-width:520px){.next .links{white-space:normal}}
+.where{font-size:14.5px;color:var(--muted);margin:0 0 8px}
+.where code{font-size:14px}
+.mini{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin:16px 0 0}
+.py{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:14px}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.part{font:400 22px/1.25 Georgia,serif;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--teal-g)}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+</style></head>
+<body data-guide="aie-w4-bridge3" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 4</a> · Bridge 3</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Week 4 · Bridge 3 · Before Saturday 19 December · about 45 min</div>
+<h1>Calling a web service, and the Python an agent needs</h1><p class="lede">On Saturday you build an <b>agent</b>: the model decides what to look up, and your code does it. This page gets you ready in two parts. <b>Part 1 (about 15 minutes):</b> ask a real web service a question, from the terminal and then from Python. <b>Part 2 (about 30 minutes):</b> turn that into a <i>tool</i>, finish the line that runs it, and then play the model yourself.</p>
+<ul class="meta"><li><b>Do it</b>before Saturday 19 December, on your own laptop</li><li><b>Files</b><code>bridge3_python.py</code> · <code>bridge3_tools.py</code> · <code>bridge3_you_are_the_model.py</code></li><li><b>You need</b>the internet. No key, no cost</li><li><b>Questions</b>in the cohort WhatsApp group. If it needs a call, Arun sets up a one-to-one</li></ul>
+<p class="flowlab">What you&#x27;ll build, and who does what on Saturday</p><div class="flow"><div class="s"><b>1 · a question</b>“Is Claude working?”</div><span class="a">→</span><div class="s"><b>2 · a request</b>today you write it; on Saturday, the model</div><span class="a">→</span><div class="s"><b>3 · your code</b>runs the tool</div><span class="a">→</span><div class="s"><b>4 · the answer</b>goes back into the conversation</div></div><p>Many of you asked to see how the code works, not only what it does. So on this page, every line that matters is explained next to the line.</p>
+<div class="notice"><div class="lab">The idea for Saturday</div><div class="big">The model asks. Your code does.</div>A model can't open a web page, read a file or restart a service. It only writes text. So we let it write a <b>request</b>, “please run <code>service_status</code> for <code>claude</code>”, and our code runs it and tells the model what happened. That's all a tool is.</div>
+
+<ol class="steps"><li class="step" id="ask"><div class="head"><span class="num">1</span><h3>Web: ask a web service a question</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="day"><div class="lab">Every day</div><p>The power goes out. You ring the helpline and ask one thing: <i>“Is there an outage in my area?”</i> They look it up and tell you. You never see their control room. A <b>web service</b> works like that: you send a request to an address, and you get a reply.</p></div><p>GitHub has one that says whether GitHub is working. Ask it from any terminal (in VS Code: <b>Terminal › New Terminal</b>):</p><div class="block win-only"><div class="bar"><span>PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>curl.exe -s https://www.githubstatus.com/api/v2/status.json</code></pre></div><div class="block mac-only"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>curl -s https://www.githubstatus.com/api/v2/status.json</code></pre></div><p><code>curl</code> is a small program that sends a request and prints the reply. <code>-s</code> means “silent”: no progress bar.</p><div class="words"><span class="lab">New words</span><b>web service</b> = a program you talk to over the internet; it answers with data, not a page to look at<br><b>request</b> = what you send: here, only an address<br><b>JSON</b> = data written as labels and values, like a Python dictionary (Week 1)</div><div class="expected"><span class="lbl">Expected</span>One line of JSON. Near the end is the part a person wants to know:<div class="block"><div class="bar"><span>What you&#x27;ll see (yours says what&#x27;s true right now)</span></div><pre class="wrap"><code>{&quot;page&quot;:{&quot;id&quot;:&quot;kctbh9vrtdwd&quot;,&quot;name&quot;:&quot;GitHub&quot;,&quot;url&quot;:&quot;https://www.githubstatus.com&quot;,&quot;time_zone&quot;:&quot;Etc/UTC&quot;,&quot;updated_at&quot;:&quot;2026-12-12T21:09:06.168Z&quot;},&quot;status&quot;:{&quot;indicator&quot;:&quot;none&quot;,&quot;description&quot;:&quot;All Systems Operational&quot;}}</code></pre></div></div></li><li class="step" id="codes"><div class="head"><span class="num">2</span><h3>Web: every reply comes with a number</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Before the data, the service sends a <b>status code</b>: three digits that say how it went. Ask for only the number, first at the right address and then at one that doesn't exist:</p><div class="block win-only"><div class="bar"><span>PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>curl.exe -s -o NUL -w &quot;%{http_code}\n&quot; https://www.githubstatus.com/api/v2/status.json
+curl.exe -s -o NUL -w &quot;%{http_code}\n&quot; https://www.githubstatus.com/api/v2/nothing.json</code></pre></div><div class="block mac-only"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>curl -s -o /dev/null -w &quot;%{http_code}\n&quot; https://www.githubstatus.com/api/v2/status.json
+curl -s -o /dev/null -w &quot;%{http_code}\n&quot; https://www.githubstatus.com/api/v2/nothing.json</code></pre></div><p>You've met some of these already: the labs' STOP messages about keys and busy services come from them.</p><table class="rec"><tr><th>Code</th><th>In plain words</th><th>What to do</th></tr><tr><td><code>200</code></td><td>It worked</td><td>Read the data</td></tr><tr><td><code>401</code></td><td>“I don't accept your key”</td><td>Fix the key; trying again won't help</td></tr><tr><td><code>404</code></td><td>“There's nothing at this address”</td><td>Check the address</td></tr><tr><td><code>429</code></td><td>“Too many requests”</td><td>Wait, then try again</td></tr><tr><td><code>500</code> and up</td><td>“Something broke on our side”</td><td>Wait, then try again</td></tr></table><div class="expected"><span class="lbl">Expected</span><code>200</code> for the real address, <code>404</code> for the one that doesn't exist.</div></li><li class="step" id="python"><div class="head"><span class="num">3</span><h3>Web: the same call in Python</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Now get this week's folder. Open your own course folder in VS Code, open a terminal, and fetch it:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git pull --no-rebase --no-edit upstream main</code></pre></div><p>Choose <b>File › Open Folder</b>, open <code>week4-agents-and-tools</code>, open a new terminal, and run:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge3_python.py</code></pre></div><p>It prints five parts. Part 1 is your <code>curl</code> command, in Python:</p><p class="where"><code>bridge3_python.py</code>, from line 13</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">reply = httpx.get(&quot;https://www.githubstatus.com/api/v2/status.json&quot;, timeout=10)</span></code></td><td>Send a request to this address, and wait at most 10 seconds. <code>httpx</code> is a library for calling web services. Week 3's search used it too.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">data = reply.json()</span></code></td><td>Turn the JSON in the reply into a Python dictionary.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(&quot;1 · CALL A WEB SERVICE&quot;)</span></code></td><td>A heading.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(&quot;  status code:&quot;, reply.status_code)</span></code></td><td>The three digits from step 2.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(&quot;  it says:    &quot;, data[&quot;status&quot;][&quot;description&quot;])</span></code></td><td>Open the dictionary: the value under <i>status</i>, and inside that, the one under <i>description</i>.</td></tr></table><div class="expected"><span class="lbl">Expected</span>Part 1 says the same as your terminal did:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>1 · CALL A WEB SERVICE
+  status code: 200
+  it says:     All Systems Operational</code></pre></div>In part 4 you'll see <code>(not finished yet)</code>. That's on purpose: you finish it in step 6.</div></li><li class="step" id="tool"><div class="head"><span class="num">4</span><h3>Tool: the same call, with a name and a description</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>A tool is an ordinary function. Open <code>bridge3_tools.py</code> and look at the top of <code>service_status</code>:</p><p class="where"><code>bridge3_tools.py</code>, from line 18</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">def service_status(service: str) -&gt; str:</span></code></td><td>The tool's name, and what you must give it: a <i>service</i>. <code>: str</code> means “this is text”, and <code>-&gt; str</code> “it hands back text”.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">&quot;&quot;&quot;Is an online service working right now? Give its name, for example github.&quot;&quot;&quot;</span></code></td><td>The description, in triple quotes. It says what the tool is for, and gives an example.</td></tr></table><p>On Saturday these two lines are <b>all the model sees</b>: the name, the description, and what to give it. It never sees the code below them. So a vague description means a tool the model ignores, or uses wrongly.</p><div class="words"><span class="lab">New words</span><b>tool</b> = a function the model is allowed to ask for<br><b>description</b> = the text in triple quotes under <code>def</code>; people and models read it<br><b>input</b> = what you give a function to work with: here, the service's name</div><div class="expected"><span class="lbl">Expected</span>Part 2 of the output shows what Python knows about the tool:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>2 · A TOOL
+  its name:        service_status
+  its description: Is an online service working right now? Give its name, for example github.
+  its answer:      All Systems Operational</code></pre></div></div></li><li class="step" id="wrong"><div class="head"><span class="num">5</span><h3>Tool: when something goes wrong, say so</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Things go wrong: a name with a typo, a network that's down. A program that crashes helps nobody. A tool that answers <i>“I don't know that one, I know these”</i> lets the model try again. Here is the rest of <code>service_status</code>:</p><p class="where"><code>bridge3_tools.py</code>, from line 20</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">if service not in PAGES:</span></code></td><td>Is it a name we don't know?</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return f&quot;No service called {service}. Known: {&#x27;, &#x27;.join(PAGES)}&quot;</span></code></td><td>Then hand back a sentence that says which names we do know.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">try:</span></code></td><td>Try the next lines...</td></tr><tr><td><code><span class="l" style="padding-left:8ch">reply = httpx.get(PAGES[service], timeout=10)</span></code></td><td>...call the web service,</td></tr><tr><td><code><span class="l" style="padding-left:8ch">reply.raise_for_status()</span></code></td><td>and treat a 404 or a 500 as a failure too.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">except httpx.HTTPError:</span></code></td><td>If any of that fails, don't crash:</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return f&quot;The status page for {service} couldn&#x27;t be reached.&quot;</span></code></td><td>hand back a sentence instead.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">return reply.json()[&quot;status&quot;][&quot;description&quot;]</span></code></td><td>It worked: hand back the useful part of the reply.</td></tr></table><div class="words"><span class="lab">New words</span><b>try / except</b> = try this; if it fails in this way, do that instead of stopping</div><div class="expected"><span class="lbl">Expected</span>Part 3 asked for a service called <i>payroll</i>:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>3 · WHEN IT GOES WRONG
+  No service called payroll. Known: github, claude</code></pre></div></div></li><li class="step" id="finish"><div class="head"><span class="num">6</span><h3>Tool: your turn, finish the line that runs it</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>A request is only a note with two labels: the tool's name, and what to give it. <code>run_tool</code> takes that note and does the work:</p><div class="block"><div class="bar"><span>A request</span></div><pre><code>request = {&#x27;name&#x27;: &#x27;service_status&#x27;, &#x27;input&#x27;: {&#x27;service&#x27;: &#x27;claude&#x27;}}</code></pre></div><p class="where"><code>bridge3_tools.py</code>, from line 41</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">if name not in TOOLS:</span></code></td><td>Asked for a tool we don't have?</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return f&quot;No tool called {name}. Known: {&#x27;, &#x27;.join(TOOLS)}&quot;</span></code></td><td>Say which ones we do have.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">tool = TOOLS[name]</span></code></td><td><code>TOOLS</code> is a dictionary of functions. Take out the one with this name.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">try:</span></code></td><td>Try...</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return &quot;(not finished yet)&quot;</span></code></td><td><b>Your line.</b> It should run the tool and hand back its answer.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">except TypeError as problem:</span></code></td><td>If it was asked for with the wrong inputs...</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return f&quot;The tool was asked for in the wrong way: {problem}&quot;</span></code></td><td>...say what was wrong.</td></tr></table><p>In <code>bridge3_tools.py</code>, find <code># YOUR TURN</code> and change the line to:</p><div class="block"><div class="bar"><span>bridge3_tools.py</span></div><pre><code>        return tool(**inputs)</code></pre></div><p><code>**inputs</code> opens the dictionary and hands each value to the function by its label. So <code>tool(**{"service": "claude"})</code> is the same as <code>tool(service="claude")</code>. Save, then run the file and its tests:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge3_python.py
+uv run pytest tests/test_bridge3.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>Part 4 has a real answer:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>4 · RUN WHAT WAS ASKED FOR
+  asked for: {&#x27;name&#x27;: &#x27;service_status&#x27;, &#x27;input&#x27;: {&#x27;service&#x27;: &#x27;claude&#x27;}}
+  answer:    All Systems Operational</code></pre></div>and the tests went from <code>2 failed, 4 passed</code> to <code>6 passed</code>. Saturday's agent has a line that does the same job.</div></li><li class="step" id="list"><div class="head"><span class="num">7</span><h3>Tool: the conversation is a list that grows</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>In Week 1 you saw that the model remembers nothing: your code sends the whole conversation every time. An agent uses that. The request and the tool's answer are added to the list, so the model can read what happened:</p><p class="where"><code>bridge3_python.py</code>, from line 39</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Is Claude working right now?&quot;}]</span></code></td><td>Start the list with the question.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: request})</span></code></td><td>Add the request. Today we wrote it; on Saturday the model does. Its role is <i>assistant</i>.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: answer})</span></code></td><td>Add the tool's answer. It comes from our side, so its role is <i>user</i>.</td></tr></table><p>On Saturday each message has a few more labels, but it's this list, in this order.</p><div class="expected"><span class="lbl">Expected</span>Part 5 prints the list:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>5 · THE CONVERSATION
+  user      Is Claude working right now?
+  assistant {&#x27;name&#x27;: &#x27;service_status&#x27;, &#x27;input&#x27;: {&#x27;service&#x27;: &#x27;claude&#x27;}}
+  user      All Systems Operational</code></pre></div></div></li><li class="step" id="add"><div class="head"><span class="num">8</span><h3>Tool: teach it one more service</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Many companies' status pages end in the same <code>/api/v2/status.json</code>. In <code>bridge3_tools.py</code>, find <code># CHANGE ME</code> and put this line in its place:</p><div class="block"><div class="bar"><span>bridge3_tools.py</span><button class="copy" type="button">Copy</button></div><pre><code>    &quot;cloudflare&quot;: &quot;https://www.cloudflarestatus.com/api/v2/status.json&quot;,</code></pre></div><p>Or use one your own team depends on. These work with the same ending: <code>https://status.openai.com</code>, <code>https://status.atlassian.com</code> (Jira), <code>https://www.dockerstatus.com</code> and <code>https://status.digitalocean.com</code>.</p><p>Then, in part 4 of <code>bridge3_python.py</code>, change <code>"claude"</code> to your new name, and run it.</p><div class="expected"><span class="lbl">Expected</span>The status of the service you added. When this page was made, Cloudflare said <i>Partially Degraded Service</i>. You gave the tool a new skill without touching the code that runs it.</div></li><li class="step" id="play"><div class="head"><span class="num">9</span><h3>Play: you are the model</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Time to swap seats. This program gives <b>you</b> a question and a list of tools. You can't look anything up: you can only ask. It runs what you ask for and tells you the result.</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge3_you_are_the_model.py</code></pre></div><p>Answer the question in as few steps as you can. Then play again and make mistakes on purpose: ask for a tool that doesn't exist, or forget the service's name. Read what comes back. Would it help <i>you</i> fix your next request?</p><details><summary>Read the code: the loop in this game, line by line</summary><p class="where"><code>bridge3_you_are_the_model.py</code>, from line 13</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">for step in range(1, MOST_STEPS + 1):</span></code></td><td>Go round at most six times. That's the <b>limit</b>.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">words = input(f&quot;\nstep {step} of {MOST_STEPS} &gt; &quot;).split()</span></code></td><td>Wait for the model (you) to say something, and cut it into words.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">if not words:</span></code></td><td>Nothing typed?</td></tr><tr><td><code><span class="l" style="padding-left:12ch">print(&quot;  (nothing asked for)&quot;)</span></code></td><td>Say so, and go round again.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">elif words[0] == &quot;answer&quot;:</span></code></td><td>Is it the final answer?</td></tr><tr><td><code><span class="l" style="padding-left:12ch">print(f&quot;\nYOUR ANSWER: {&#x27; &#x27;.join(words[1:])}\nYou needed {step - 1} tool calls before it.&quot;)</span></code></td><td>Show it...</td></tr><tr><td><code><span class="l" style="padding-left:12ch">return</span></code></td><td>...and stop. The job is done.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">else:</span></code></td><td>Otherwise it's a request for a tool:</td></tr><tr><td><code><span class="l" style="padding-left:12ch">inputs = {&quot;service&quot;: words[1]} if len(words) &gt; 1 else {}</span></code></td><td>the second word is the service's name, if there is one.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">print(&quot;  the tool says:&quot;, run_tool(words[0], inputs))</span></code></td><td>Run it, with the line you finished, and show the answer.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(&quot;\nSTOPPED: that was your last step. Saturday&#x27;s agent has a limit like this too.&quot;)</span></code></td><td>Six rounds and no answer: stop anyway.</td></tr></table><p>Keep this shape in mind. Saturday's agent is the same loop, with the real model where <code>input()</code> is.</p></details><div class="expected"><span class="lbl">Expected</span>Your answer, and how many tool calls you needed. Here is someone who made two mistakes on the way:<div class="block"><div class="bar"><span>One game</span></div><pre><code>YOU ARE THE MODEL. The question:
+  Are GitHub and Claude both working, and what time is it in India?
+
+The tools you can ask for:
+  service_status  Is an online service working right now? Give its name, for example github.
+  time_in_india   The date and time in India right now.
+
+Ask for a tool like this:          service_status github
+When you know enough, type this:   answer   and then your answer, in your own words
+
+step 1 of 6 &gt; service_status github
+  the tool says: All Systems Operational
+
+step 2 of 6 &gt; weather
+  the tool says: No tool called weather. Known: service_status, time_in_india
+
+step 3 of 6 &gt; service_status
+  the tool says: The tool was asked for in the wrong way: service_status() missing 1 required positional argument: &#x27;service&#x27;
+
+step 4 of 6 &gt; service_status claude
+  the tool says: All Systems Operational
+
+step 5 of 6 &gt; time_in_india
+  the tool says: Sunday 13 December 2026, 03:44
+
+step 6 of 6 &gt; answer yes, both are working
+
+YOUR ANSWER: yes, both are working
+You needed 5 tool calls before it.</code></pre></div></div></li><li class="step" id="friday"><div class="head"><span class="num">10</span><h3>Friday evening: the week arrives</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>On <b>Friday 18 December</b> this folder gets the labs, the setup check and the rest of this week's pages. Your team's Week 3 checkpoint is due the same evening (Friday 18 December, 8 pm), so hand that in first.</p><ol><li><b>Your team repo's owner:</b> fetch the week into the team repo and push it: <code>git pull --no-rebase --no-edit upstream main</code>, then <code>git push</code>.</li><li><b>Teammates:</b> <code>git pull --no-rebase --no-edit</code> in the team repo.</li><li><b>Everyone:</b> follow the setup page that arrives with the labs. It uses the key you already have.</li></ol><div class="expected"><span class="lbl">Done when</span>Before Saturday, the setup check says everything is ready.</div></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>A web service replies <code>429</code>. Is your request wrong?</p><details class="answer"><summary>Answer</summary><p>No. It means “too many requests”. Wait a little and send the same one again. A <code>401</code> or a <code>404</code> is different: sending it again won't help.</p></details></li><li><p>What does the model see of a tool?</p><details class="answer"><summary>Answer</summary><p>Its name, its description and what to give it. Never the code. That's why the description matters so much.</p></details></li><li><p>The model asks for a tool with a typo in its name. What should your code do?</p><details class="answer"><summary>Answer</summary><p>Answer with a sentence that lists the names it knows, and put that in the conversation. Then the model can fix its own request. A crash would end everything.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary>Windows: <code>curl</code> asks for a <code>Uri</code>, or the error mentions <code>Invoke-WebRequest</code></summary><p>You typed <code>curl</code>, and PowerShell on many laptops has its own command by that name. Press <b>Ctrl+C</b>, then type <code>curl.exe</code>, with the ending.</p></details><details><summary><code>STOP: the web service couldn&#x27;t be reached.</code></summary><p>No internet, or a work network that blocks it. Try your phone's hotspot. Still stuck? Post the last line of the message in the group.</p></details><details><summary>Two tests still fail after step 6</summary><p>Check three things: the line says <code>return tool(**inputs)</code> with two stars; it has eight spaces in front, as before; and you saved the file.</p></details><details><summary><code>IndentationError</code></summary><p>The spaces at the start of your line changed. Python uses them to know what belongs together. Your line needs eight spaces in front.</p></details><details><summary><code>git pull</code> says your local changes would be overwritten</summary><p>Put your change aside, pull, then bring it back:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git stash
+git pull --no-rebase --no-edit upstream main
+git stash pop</code></pre></div></details><details><summary><code>ModuleNotFoundError: No module named 'bridge3_tools'</code></summary><p>You're in the wrong folder. Open <code>week4-agents-and-tools</code> itself in VS Code, or <code>cd</code> into it, and run the command again.</p></details>
+<div class="box"><h3>Last week's code, explained</h3><p>New: <a href="../../week3-rag-and-context/exercises/how-the-code-works.html">How the code works</a> goes through Week 3's Python a few lines at a time: the search, the numbers, the prompt and the answer. Saturday's agent uses that search as its first tool, so it's worth reading before class.</p></div><div class="box"><h3>When you're stuck</h3><p>Send three things in the group: the command you ran, the <b>last line</b> of the error, and what you expected to happen. Never post a screenshot that shows your <code>.env</code> file or a key.</p></div><div class="box"><h3>Go deeper (all free)</h3><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN: HTTP status codes</a>: all of them, with what each one means</li><li><a href="https://www.githubstatus.com/api">GitHub&#x27;s status service</a>: the one you called, and its other addresses</li><li><a href="https://www.python-httpx.org/quickstart/">httpx: quick start</a>: calling web services from Python</li><li><a href="https://docs.python.org/3/tutorial/errors.html">Python: errors and exceptions</a>: <code>try</code> and <code>except</code></li><li><a href="https://docs.python.org/3/tutorial/controlflow.html#documentation-strings">Python: descriptions of functions</a>: the text in triple quotes, called a docstring</li></ul></div>
+<div class="next"><span><b>Done?</b> Post “Bridge 3 done” in the group, or the step number that stopped you. The labs and the setup check arrive in this folder on Friday 18 December.</span><span class="links"><a href="index.html">Week 4 home</a></span></div>
+<footer><span>AI Engineering Programme · Week 4 · Bridge 3. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>

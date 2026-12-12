@@ -1,4 +1,5 @@
-"""ENGINE ROOM for Labs 1, 2 and 3. You don't need to open this file.
+"""ENGINE ROOM for Labs 1, 2 and 3. You don't need it to run the labs;
+the page "How the code works" explains the parts that matter.
 
 Week 2's exam harness, with four additions for Week 3:
 1. The retrieval report: for each question, did search bring back the right page, and at what rank? It needs no

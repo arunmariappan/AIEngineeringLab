@@ -1,4 +1,5 @@
-"""ENGINE ROOM: search over BillBandi's 45 documents. You don't need to open this file.
+"""ENGINE ROOM: search over BillBandi's 45 documents. You don't need it to run the labs;
+the page "How the code works" explains the parts that matter.
 
 In Bridge 2 you wrote a search that counts the words a page shares with the question. This file does the same
 job with the tools teams use at work:

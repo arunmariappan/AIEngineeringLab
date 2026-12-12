@@ -21,6 +21,7 @@ Tests, with no key and no cost: `uv run pytest tests/test_search.py tests/test_g
 
 ## Which files do I open?
 - **You open these:** the three `lab….py` files, `prompts/handover_open_book.md`, `EVAL-NOTES.md`.
+- **READ THE CODE:** `uv run look_inside.py` prints every step of one question, from the documents to the answer; the page *How the code works* explains the Python line by line.
 - **ENGINE ROOM (can stay closed):** `search.py` (keyword and meaning search, the reranker), `handover_rag.py` (the app: search, then answer), `evalkit.py` (the exam and its reports), `common.py`.
 - **Extend:** `how_big.py` (how big can the folder get? free).
 - **Homework:** `app.py`, a web page for the app on your laptop.

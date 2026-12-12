@@ -1,4 +1,5 @@
-"""ENGINE ROOM: the project app, Week 3 version. You don't need to open this file; its prompt is in
+"""ENGINE ROOM: the project app, Week 3 version. You don't need it to run the labs;
+the page "How the code works" explains the parts that matter. Its prompt is in
 prompts/handover_open_book.md. It answers one question about BillBandi (The Undocumented Handover).
 
 Last week, answer() got NO documents: closed book. This week it's open book, behind the same function:
