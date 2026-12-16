@@ -9,3 +9,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# Week 4: the pretend tickets, and the search database, rebuild themselves
+tickets.json
+chroma/

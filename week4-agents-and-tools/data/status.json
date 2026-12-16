@@ -1,0 +1,5 @@
+{
+  "payments-sync": "FAILING since 09:40 today: the last 3 runs didn't finish",
+  "reports-service": "healthy: every check passed in the last hour",
+  "pos-bridge": "FAILING since 10:15 today: receipt printers at 12 shops are offline"
+}

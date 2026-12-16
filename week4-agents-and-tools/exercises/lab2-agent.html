@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2: finish the agent, then measure it</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .s{flex:1 1 130px;border:1px solid var(--rule);background:var(--band);padding:8px 10px;font-size:15px}
+.flow .s b{display:block;color:var(--teal)}
+.flow .a{align-self:center;color:var(--muted);font-weight:700}
+.flowlab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:14px 0 0}
+
+table.read td:first-child{width:55%}
+table.read td:first-child code{display:block;font-size:13.5px;line-height:1.5;background:none;padding:0}
+table.read td:first-child code .l{display:block;text-indent:-4ch}
+@media (max-width:520px){.next .links{white-space:normal}}
+.where{font-size:14.5px;color:var(--muted);margin:0 0 8px}
+.where code{font-size:14px}
+.mini{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin:16px 0 0}
+.py{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:14px}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.part{font:400 22px/1.25 Georgia,serif;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--teal-g)}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+</style></head>
+<body data-guide="aie-w4-lab2" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 4</a> · Lab 2</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Week 4 · Lab 2 · 11:20 · 30 min</div>
+<h1>Finish the agent, then measure it</h1><p class="lede">A whole agent fits on one screen. You write its last three lines, then it sits the same 30 questions as last week. You'll find a fault that a rule in the prompt can't fix, and one word of code can.</p>
+<ul class="meta"><li><b>You open</b><code>agent.py</code> (three lines) · <code>prompts/agent.md</code> (one rule) · <code>lab2_agent.py</code> (one word) · <code>EVAL-NOTES.md</code></li><li><b>Cost</b>about 60 calls a run: under a minute, about 1.5 cents</li></ul>
+<p>Type each command in VS Code's terminal, from the <code>week4-agents-and-tools</code> folder of your team's repo.</p><p><b>Your team:</b> everyone does this on their own laptop, because writing the code yourself is the point. Only the <b>team laptop</b> commits results: two laptops committing the same files clash.</p>
+<div class="notice"><div class="lab">The one thing to notice</div><div class="big">A rule is a request. An if is a lock.</div>You'll try to fix the same fault twice: once in English, in the prompt, and once in code. Watch the line <code>ANSWERED WITHOUT SEARCHING</code>.</div>
+
+<ol class="steps"><li class="step" id="finish"><div class="head"><span class="num">1</span><h3>Finish agent.py: your three lines</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Open <code>agent.py</code>. Read it from top to bottom, once, with the right-hand column. It's Lab 1 in a loop:</p><p class="where"><code>agent.py</code>, from line 9</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">def run_agent(question, instructions, tools, run_tool, max_steps=6, max_cost=0.01, first_step=&quot;auto&quot;, form=None,</span><span class="l" style="padding-left:12ch">model=MODEL, show=print):</span></code></td><td>The agent, as one function. <code>max_steps</code> and <code>max_cost</code> are your limits.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}]</span></code></td><td>The conversation starts with the question.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">settings = {&quot;effort&quot;: &quot;low&quot;, &quot;format&quot;: form} if form else {&quot;effort&quot;: &quot;low&quot;}</span></code></td><td>Low effort. In the exam, also the form the answer must fit.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">cost = 0</span></code></td><td>Nothing spent yet.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">for step in range(1, max_steps + 1):</span></code></td><td>Go round at most <i>max_steps</i> times. <b>The first limit.</b></td></tr><tr><td><code><span class="l" style="padding-left:12ch">choice = {&quot;type&quot;: first_step if step == 1 else &quot;auto&quot;}</span></code></td><td>On the first round you may insist on a tool. Leave it for step 6.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">reply = client.messages.create(model=model, max_tokens=2048, system=instructions, tools=tools,</span><span class="l" style="padding-left:20ch">tool_choice=choice, output_config=settings, messages=messages)</span></code></td><td>Ask the model, with the instructions, the tools and the whole conversation so far.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">cost = cost + cost_of(reply, model)</span></code></td><td>Add what this call cost.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply.content})</span></code></td><td>Put its reply in the conversation.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">done = False</span></code></td><td><b>Your line 1.</b> Has the model finished?</td></tr><tr><td><code><span class="l" style="padding-left:12ch">if done:</span></code></td><td>If so...</td></tr><tr><td><code><span class="l" style="padding-left:16ch">return {&quot;answer&quot;: text_of(reply), &quot;steps&quot;: step, &quot;cost&quot;: cost, &quot;stopped&quot;: &quot;&quot;, &quot;messages&quot;: messages}</span></code></td><td>...hand back the answer, and stop.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">if cost &gt;= max_cost:</span></code></td><td>Spent too much?</td></tr><tr><td><code><span class="l" style="padding-left:16ch">break</span></code></td><td>Leave the loop. <b>The second limit.</b></td></tr><tr><td><code><span class="l" style="padding-left:12ch">results = []</span></code></td><td>An empty list for the tools' answers.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">for block in reply.content:</span></code></td><td>Go through the reply, block by block.</td></tr><tr><td><code><span class="l" style="padding-left:16ch">if block.type == &quot;tool_use&quot;:</span></code></td><td>Is this one a request for a tool?</td></tr><tr><td><code><span class="l" style="padding-left:20ch">show(f&quot;  step {step}: {block.name} {block.input}&quot;)</span></code></td><td>Print it, so you can watch.</td></tr><tr><td><code><span class="l" style="padding-left:20ch">text, failed = &quot;(not run yet)&quot;, True</span></code></td><td><b>Your line 2.</b> Run the tool it asked for.</td></tr><tr><td><code><span class="l" style="padding-left:20ch">results.append({&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: block.id, &quot;content&quot;: text, &quot;is_error&quot;: failed})</span></code></td><td>Wrap the answer up, with the request's id.</td></tr><tr><td><code><span class="l" style="padding-left:12ch"># YOUR LINE 3: add one line here, to put results in the conversation as a &quot;user&quot; message</span></code></td><td><b>Your line 3.</b> Put the answers in the conversation. Then the loop goes round again.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return {&quot;answer&quot;: &quot;&quot;, &quot;steps&quot;: step, &quot;cost&quot;: cost, &quot;stopped&quot;: f&quot;your limit: {step} steps, ${cost:.4f}&quot;,</span><span class="l" style="padding-left:16ch">&quot;messages&quot;: messages}</span></code></td><td>Out of steps or money: no answer, and say why.</td></tr></table><p>Now write them. Try first; each has a hint, and then the line itself:</p><ol><li><b>Line 1: stop when the model is done</b><details><summary>A hint</summary><p>Lab 1 printed <code>stop_reason</code>. While it's <code>"tool_use"</code>, the model is waiting for you. <code>!=</code> means “is not”.</p></details><details><summary>Show me the line</summary><div class="block"><div class="bar"><span>agent.py</span></div><pre><code>        done = reply.stop_reason != &quot;tool_use&quot;</code></pre></div></details></li><li><b>Line 2: run the tool</b><details><summary>A hint</summary><p>It's the line you finished in Bridge 3, with two things coming back. The block has a <code>.name</code> and an <code>.input</code>.</p></details><details><summary>Show me the line</summary><div class="block"><div class="bar"><span>agent.py</span></div><pre><code>                text, failed = run_tool(block.name, block.input)</code></pre></div></details></li><li><b>Line 3: send the answers back</b><details><summary>A hint</summary><p>You did this by hand in Lab 1. The role is <code>"user"</code>, and the content is <code>results</code>.</p></details><details><summary>Show me the line</summary><div class="block"><div class="bar"><span>agent.py</span></div><pre><code>        messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: results})</code></pre></div></details></li></ol><p>Check as often as you like. A stand-in plays the model, so it's free:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run check_agent.py</code></pre></div><div class="block"><div class="bar"><span>Before you start, it says</span></div><pre><code>STOP: agent.py isn&#x27;t finished yet, so nothing was sent and nothing was spent.
+  - line 1: the model gave its final answer, and your agent didn&#x27;t stop. done should be True when reply.stop_reason isn&#x27;t &quot;tool_use&quot;.
+  - line 2: the model asked for a tool, and your agent didn&#x27;t run it. Give run_tool the block&#x27;s name and the block&#x27;s input.
+  - line 3: the tool&#x27;s answer never reached the model. Append {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: results} to messages.</code></pre></div><p>When it's happy, run the tests:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run pytest tests/test_agent.py</code></pre></div><div class="expected"><span class="lbl">Expected</span><code>agent.py: all three lines work (checked with a stand-in, free)</code>, and the tests go from <code>4 failed, 4 passed</code> to <code>8 passed</code>. That's a working agent, and you can explain every line of it.</div></li><li class="step" id="run"><div class="head"><span class="num">2</span><h3>Run it: one hard question, then the exam</h3><span class="tag phase">RUN</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="box"><h3>Predict first, then run</h3><p>Write your guess down <b>before</b> you press Enter. Being wrong is the useful part: it shows you what to look at.</p><table class="rec"><tr><th>Question</th><th>My prediction</th><th>What happened</th></tr><tr><td>Last week's best was about +28. What will the agent score?</td><td><input data-note="w4l2-0-1"></td><td><input data-note="w4l2-0-2"></td></tr><tr><td>Last week a run cost under a cent. What will this one cost?</td><td><input data-note="w4l2-1-1"></td><td><input data-note="w4l2-1-2"></td></tr></table></div><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run lab2_agent.py</code></pre></div><div class="words"><span class="lab">New words</span><b>step</b> = one round of the loop: one call to the model<br><b>limit</b> = the most steps, or money, one question may take</div><div class="expected"><span class="lbl">Expected</span>First one question, with each search printed as it happens. Then 30 questions, and a score card with two columns: last week, and the agent.</div></li><li class="step" id="read"><div class="head"><span class="num">3</span><h3>Read the score card</h3><span class="tag phase">READ</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Read the two columns first, then one line lower down: <code>ANSWERED WITHOUT SEARCHING</code>.</p><div class="block"><div class="bar"><span>A real run, 13 Dec (yours will differ)</span></div><pre><code>SCORE CARD   prompt v1 · claude-haiku-5-5 · an agent
+
+                                            LAST WEEK     THE AGENT
+  score, from -30 to +30                          +28           +24
+  right answers, of 22                             21            18
+  honest “not in the documents”, of 8               8             8
+  wrong or made up                                  1             2
+  calls to the model, for one question              1           1.9
+  cost of a run                               $0.0070       $0.0142
+
+  Last week = your best Week 3 run, search by meaning. Today&#x27;s run cost 2.0 times as much, for -4 points.
+
+  KIND OF QUESTION                           right   no answer   wrong or made up
+  fact (8): a fact in one place                8         0              0
+  buried (6): buried in a long page            5         1              0
+  newer-wins (6): an older page disagrees      4         1              1
+  two-docs (2): needs two pages                1         0              1
+
+  steps a question: 1 step: 3 · 2 steps: 26 · 3 steps: 1
+  ANSWERED WITHOUT SEARCHING: 3 of 30
+  stopped by your limit: 0 · forms the clerk refused: 0 · no reply from the API (not marked): 0 · slowest answer: 7.5 s
+
+  WHAT IT MISSED   never searched: it answered without looking · search miss: no search brought the right page
+                   answer miss: the page came, and the answer was still wrong
+
+  Q09  Which tool do we use to turn a feature such as export_v2 on or off?
+      never searched: it answered without looking
+      the agent said:     not in the documents
+      the documents say:  flagpole, the in-house feature-flag tool.
+
+  Q15  How often does payments-sync run?
+      never searched: it answered without looking
+      the agent said:     (it ticked answered, and left the answer empty)
+      the documents say:  Every 20 minutes, since September 2026. The February runbook&#x27;s &#x27;every 30 minutes&#x27; is out of date.
+
+  Q20  When are production deploys not allowed?
+      never searched: it answered without looking
+      the agent said:     not in the documents
+      the documents say:  On the last two working days of the month and the first working day of the next month: the ...
+
+  Q22  Shops say their UPI payments are missing after month-end. Where do you look first, and who owns the fix?
+      it searched for:    UPI payments missing after month-end reconciliation runbook owner
+      part search miss: runbooks/payments-sync.md never came back
+      the agent said:     Look first at payments-sync, specifically whether PaySetu&#x27;s settlement file for that day arrived ...
+      the documents say:  Check whether PaySetu&#x27;s settlement file has landed in bb-settlements-raw. payments-sync is owned ...</code></pre></div><p>The agent had a search tool, and for three questions it didn't use it. It ticked <i>not in the documents</i> without looking in the documents. Find yours: each is marked <b>never searched</b>.</p><div class="words"><span class="lab">New words</span><b>never searched</b> = it answered without looking<br><b>search miss</b> = it looked, and the right page never came<br><b>answer miss</b> = the page came, and the answer was still wrong</div><div class="expected"><span class="lbl">Expected</span>You can name one question your agent never searched for, or say that this time there were none.</div></li><li class="step" id="write"><div class="head"><span class="num">4</span><h3>Write it down, before you change anything</h3><span class="tag phase">READ</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Fill in the first lines of the Lab 2 part of <code>EVAL-NOTES.md</code>: last week's score and cost, your prediction, and <i>As it came</i>.</p><div class="expected"><span class="lbl">Expected</span>The score, the cost, and how many it answered without searching.</div></li><li class="step" id="rule"><div class="head"><span class="num">5</span><h3>Change 1: a rule, in English</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The obvious fix: tell it. In <code>prompts/agent.md</code>, <b>first, line 2:</b> change <code>version: v1</code> to <code>version: v2</code>. Then add this at the end of the list:</p><div class="block"><div class="bar"><span>prompts/agent.md</span><button class="copy" type="button">Copy</button></div><pre class="wrap"><code>- Always search before you answer, even if you think the answer is not there.</code></pre></div><p>It couldn't be clearer. <b>Predict:</b> how many will it answer without searching now? Save, and run:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run lab2_agent.py</code></pre></div><div class="expected"><span class="lbl">Expected</span><code>Your Lab 2 runs so far</code> lists v1 and v2. Look at <i>never searched</i>, not only at the score. In our three runs with this rule it still skipped the search for 1, 2 and 4 questions.</div></li><li class="step" id="lock"><div class="head"><span class="num">6</span><h3>Change 2: a lock, in code</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Now the same wish, in code. In <code>lab2_agent.py</code>, change one word, and save:</p><div class="block"><div class="bar"><span>lab2_agent.py</span></div><pre><code>FIRST_STEP = &quot;any&quot;</code></pre></div><p>This is the line in <code>agent.py</code> it switches:</p><p class="where"><code>agent.py</code>, from line 16</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">choice = {&quot;type&quot;: first_step if step == 1 else &quot;auto&quot;}</span></code></td><td>On round 1, send <code>"any"</code>: <i>you must ask for a tool</i>. On later rounds, <code>"auto"</code>: the model's own choice, or it could never finish.</td></tr></table><p>The API itself enforces it, so the model has no say. Run it again:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run lab2_agent.py</code></pre></div><details><summary>What our runs scored (open it after yours)</summary><table class="rec"><tr><th>Real runs, 13 Dec</th><th>Score</th><th>Answered without searching</th></tr><tr><td>As it came</td><td>+27, +24</td><td>1 and 3</td></tr><tr><td>With the rule</td><td>+28, +27, +26</td><td>2, 1 and 4</td></tr><tr><td>With the lock</td><td>+28, +28, +28</td><td>none</td></tr><tr><td>Last week, no agent</td><td>+28</td><td>–</td></tr></table><p>Every run cost about $0.014, twice last week's $0.007. So is the agent worth it, for <i>these</i> questions?</p></details><div class="expected"><span class="lbl">Expected</span><code>ANSWERED WITHOUT SEARCHING: 0 of 30</code>. A rule in the prompt is a request. A line of code is a lock.</div></li><li class="step" id="notes"><div class="head"><span class="num">7</span><h3>Is it worth it? Then commit</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Finish the Lab 2 part of <code>EVAL-NOTES.md</code>. The last question matters most: <b>is the agent worth it, for these 30 questions?</b> Answer with a number. Then, on the team laptop:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git add agent.py lab2_agent.py results/ EVAL-NOTES.md prompts/agent.md
+git commit -m &quot;Lab 2: our agent, measured&quot;</code></pre></div><div class="expected"><span class="lbl">Expected</span>Three scores, three costs, and one sentence with a number in it. That's checkpoint items 1 and 3.</div></li><li class="step stretch" id="meaning"><div class="head"><span class="num">8</span><h3>Give it last week's other search</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>In <code>tools.py</code>, change <code>SEARCH = "keyword"</code> to <code>"meaning"</code>. It needs your Voyage key in <code>.env</code>, and builds the search database the first time.</p><div class="expected"><span class="lbl">Expected</span>Another score, and more time per question: each search is now a call to Voyage AI too. Put <code>"keyword"</code> back for Lab 3.</div></li><li class="step stretch" id="runner"><div class="head"><span class="num">9</span><h3>For coders: the ready-made loop</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The SDK has a loop like yours. You give it ordinary functions, and it does the rounds:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run stretch_tool_runner.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>The same kind of answer, from far less code. Now find the place where you'd stop it and ask a person.</div></li><li class="step stretch" id="cache"><div class="head"><span class="num">10</span><h3>For coders: pay less for what you've already sent</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Every round sends the whole conversation again. Prompt caching lets the API keep it for five minutes:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run stretch_caching.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>In our run, with only two rounds, caching cost a little <i>more</i> ($0.00068 against $0.00064). It pays when conversations are long. Measure before you believe.</div></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>Your agent never stops, and hits the step limit every time. Which of the three lines would you check first?</p><details class="answer"><summary>Answer</summary><p>Line 1. If <code>done</code> is never True, the loop only ends at the limit.</p></details></li><li><p>It asks for the same search again and again. Which line?</p><details class="answer"><summary>Answer</summary><p>Line 3. If the results never reach the conversation, the model still doesn't have what it asked for. (The real API would refuse the next call with an error.)</p></details></li><li><p>Why is <code>"any"</code> only sent on the first round?</p><details class="answer"><summary>Answer</summary><p>It means “you must ask for a tool”. If every round had to, the model could never give its answer.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary><code>STOP: agent.py isn't finished yet, so nothing was sent and nothing was spent.</code></summary><p>It names the line that's missing, and what it should do. <a href="lab2-agent.html#finish">Lab 2, step 1</a> has a hint for each one.</p></details><details><summary><code>STOP: agent.py has an error</code>, or <code>IndentationError</code></summary><p>Python uses the spaces at the start of a line to know what belongs together. Compare yours with the lines around it: lines 1 and 3 start with 8 spaces, line 2 with 16.</p></details><details><summary><code>STOP: prompts/agent.md has changed since results/…</code></summary><p>You changed the prompt's words but not its version line, so the lab stopped before spending anything. On line 2, give it the next version (<code>v1</code> → <code>v2</code>), save, and run again.</p></details><details><summary><code>STOP: your Claude key isn&#x27;t in this folder yet.</code></summary><p>Copy <code>.env</code> from your Week 3 folder: <a href="setup.html">setup, step 2</a>. Then run <code>uv run week4_check.py</code>.</p></details><details><summary><code>STOP: the API didn&#x27;t accept the Claude key in .env.</code></summary><p>The Claude key is wrong or incomplete. Copy <code>.env</code> again from your Week 3 folder, then run <code>uv run week4_check.py</code>. Still refused? Tell Arun in a private message; never post a key.</p></details><details><summary><code>STOP: the API couldn&#x27;t be reached.</code></summary><p>The network is blocking the API: often a work VPN or proxy. Try your phone's hotspot. Still stuck? Post the last line of the message in the group.</p></details><details><summary><code>STOP: the first calls got no reply</code></summary><p>The API is busy. Wait 30 seconds and run it again. Nothing was saved, and your earlier results are safe.</p></details><details><summary><code>FileNotFoundError</code>, or <code>ModuleNotFoundError</code></summary><p>You're in the wrong folder. Open <code>week4-agents-and-tools</code> itself in VS Code and run the command there.</p></details>
+<div class="box"><h3>Go deeper</h3><ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Claude: how tool use works</a>: requests, results and <code>tool_choice</code>, the switch behind the lock</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner">Claude: the tool runner</a>: for coders: the SDK's own loop</li></ul></div>
+<div class="next"><span><b>Debrief:</b> what did the rule change, and what did the lock change? Next: an agent that can act.</span><span class="links"><a href="lab1-one-tool.html">← Lab 1</a> · <a href="index.html">Week 4 home</a> · <a href="lab3-tools-and-limits.html"><b>Lab 3 →</b></a></span></div>
+<footer><span>AI Engineering Programme · Week 4 · Lab 2. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>

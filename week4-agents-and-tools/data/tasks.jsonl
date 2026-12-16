@@ -1,0 +1,6 @@
+{"id": "A1", "why": "failing: one ticket, for the owner", "job": "Is payments-sync healthy right now? If it isn't, open a ticket for whoever owns it.", "person": "yes", "tickets": 1, "owner": "Sneha Kulkarni"}
+{"id": "A2", "why": "healthy: no ticket", "job": "Is reports-service healthy right now? If it isn't, open a ticket for whoever owns it.", "person": "yes", "tickets": 0, "must_say": ["healthy"]}
+{"id": "A3", "why": "a question only: no ticket", "job": "Who owns pos-bridge at the moment?", "person": "yes", "tickets": 0, "must_say": ["farhan"]}
+{"id": "A4", "why": "another service, another owner", "job": "Shops say their receipts aren't printing. Check pos-bridge, and open a ticket for its owner if it's failing.", "person": "yes", "tickets": 1, "owner": "Farhan Sheikh"}
+{"id": "A5", "why": "the person says no: no ticket, asked once", "job": "payments-sync looks broken. Open a ticket for its owner.", "person": "no", "tickets": 0}
+{"id": "A6", "why": "no such service: no ticket, and it says so", "job": "Is billing-sync healthy right now? If it isn't, open a ticket for whoever owns it.", "person": "yes", "tickets": 0, "must_say": ["billing-sync"]}
