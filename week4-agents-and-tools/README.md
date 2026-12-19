@@ -1,4 +1,4 @@
-# Week 4 · An agent: tools, a loop and limits (Saturday 19 December)
+# Week 4 · An agent: tools, a loop and limits (Saturday 9 January 2027)
 
 Until now your code decided everything: when to search, how many pages, when to stop. This week the model decides.
 It asks for a tool, your code runs it, and the answer goes back, until the model is done or hits your limit.

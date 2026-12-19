@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice 4: Ask my own notes</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .s{flex:1 1 130px;border:1px solid var(--rule);background:var(--band);padding:8px 10px;font-size:15px}
+.flow .s b{display:block;color:var(--teal)}
+.flow .a{align-self:center;color:var(--muted);font-weight:700}
+.flowlab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:14px 0 0}
+
+table.read td:first-child{width:55%}
+table.read td:first-child code{display:block;font-size:13.5px;line-height:1.5;background:none;padding:0}
+table.read td:first-child code .l{display:block;text-indent:-4ch}
+@media (max-width:520px){.next .links{white-space:normal}}
+.where{font-size:14.5px;color:var(--muted);margin:0 0 8px}
+.where code{font-size:14px}
+.mini{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin:16px 0 0}
+.py{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin-top:14px}
+
+.block pre{font-size:13px}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.part{font:400 22px/1.25 Georgia,serif;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--teal-g)}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+</style></head>
+<body data-guide="aie-w3-practice4" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 3</a> · Practice 4</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Practice 4 of 4 · Week 3 · about 35 min</div>
+<h1>Ask my own notes</h1><p class="lede">Five short notes, a search you typed yourself, and Claude, which answers only from what the search finds. It's Week 3's idea with nothing hidden.</p>
+<ul class="meta"><li><b>You make</b><code>my_notes.py</code>, 29 lines</li><li><b>Cost</b>well under a cent</li><li><b>To pull</b>nothing</li></ul>
+<p>Open your <code>week3-rag-and-context</code> folder in VS Code, and type what each step shows into a new file, <code>my_notes.py</code>. <b>Type it, don't paste it</b>; then save and run. You don't have to work anything out: every line is given, with what it means. Stuck? The finished file is <a href="#finished">at the end</a>.</p><div class="words"><span class="lab">New words</span><b>RAG</b> = search first, then let the model answer from what was found<br><b>search miss</b> = the right note exists, but the search didn't bring it</div>
+<div class="notice"><div class="lab">The one thing to notice</div><div class="big">It can only answer from what the search brings.</div>A good model with the wrong notes gives a wrong answer, politely.</div>
+
+<ol class="steps"><li class="step" id="notes"><div class="head"><span class="num">1</span><h3>Write five notes</h3><span class="tag phase">TYPE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Make the file <code>my_notes.py</code>. Each note has a short name and one or two sentences. Type these, and write your own at the end.</p><div class="block"><div class="bar"><span>my_notes.py</span></div><pre><code>from common import MODEL, client, text_of
+
+NOTES = {
+    &quot;wifi&quot;: &quot;The wifi name is Lotus. The password is on the back of the router.&quot;,
+    &quot;car&quot;: &quot;The car service is due in March. The garage is near the temple.&quot;,
+    &quot;school&quot;: &quot;The school bus leaves at 7:40. On Fridays it leaves at 7:20.&quot;,
+    &quot;doctor&quot;: &quot;Dr. Rao sees patients from 6 to 8 in the evening, not on Sundays.&quot;,
+    &quot;water&quot;: &quot;The water tanker comes on Tuesday and Saturday, before 9.&quot;,
+}</code></pre></div><p class="mini">In plain words</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">from common import MODEL, client, text_of</span></code></td><td>The model's name, the line to Claude, and the helper that reads a reply's text.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">NOTES = {</span><span class="l" style="padding-left:8ch">&quot;wifi&quot;: &quot;The wifi name is Lotus. The password is on the back of the router.&quot;,</span><span class="l" style="padding-left:8ch">&quot;car&quot;: &quot;The car service is due in March. The garage is near the temple.&quot;,</span><span class="l" style="padding-left:8ch">&quot;school&quot;: &quot;The school bus leaves at 7:40. On Fridays it leaves at 7:20.&quot;,</span><span class="l" style="padding-left:8ch">&quot;doctor&quot;: &quot;Dr. Rao sees patients from 6 to 8 in the evening, not on Sundays.&quot;,</span><span class="l" style="padding-left:8ch">&quot;water&quot;: &quot;The water tanker comes on Tuesday and Saturday, before 9.&quot;,</span></code></td><td>A dictionary: on the left a name, on the right the note.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">}</span></code></td><td>End of the dictionary.</td></tr></table><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run my_notes.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>Nothing. Five notes, waiting for a question.</div></li><li class="step" id="words"><div class="head"><span class="num">2</span><h3>Cut a text into words</h3><span class="tag phase">TYPE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>To compare a question with a note, you need the words of both, in the same shape.</p><div class="block"><div class="bar"><span>my_notes.py, below what you have</span></div><pre><code>def words(text):
+    for sign in &quot;?.,&quot;:
+        text = text.replace(sign, &quot; &quot;)
+    return set(text.lower().split())</code></pre></div><p class="mini">In plain words</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">def words(text):</span></code></td><td>A function: give it a text, and get its words.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">for sign in &quot;?.,&quot;:</span></code></td><td>Take the three signs one by one...</td></tr><tr><td><code><span class="l" style="padding-left:12ch">text = text.replace(sign, &quot; &quot;)</span></code></td><td>...and put a space in their place.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return set(text.lower().split())</span></code></td><td>Small letters, cut at the spaces. A <i>set</i> keeps each word once.</td></tr></table><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run my_notes.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>Nothing. The function is there, but nobody has called it.</div></li><li class="step" id="search"><div class="head"><span class="num">3</span><h3>Find the best two notes</h3><span class="tag phase">TYPE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The more words a note shares with the question, the better it fits. That's a search engine, in seven lines:</p><div class="block"><div class="bar"><span>my_notes.py, below what you have</span></div><pre><code>def search(question):
+    points = []
+    for name in NOTES:
+        shared = words(question) &amp; words(NOTES[name])
+        points.append((len(shared), name))
+    points.sort(reverse=True)
+    return points[:2]</code></pre></div><p class="mini">In plain words</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">def search(question):</span></code></td><td>A function: give it a question, and get the best two notes.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">points = []</span></code></td><td>An empty list for the results.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">for name in NOTES:</span></code></td><td>Go through the notes by name.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">shared = words(question) &amp; words(NOTES[name])</span></code></td><td><code>&amp;</code> keeps the words that are in both.</td></tr><tr><td><code><span class="l" style="padding-left:12ch">points.append((len(shared), name))</span></code></td><td>Remember how many there were, and which note.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">points.sort(reverse=True)</span></code></td><td>Most shared words first.</td></tr><tr><td><code><span class="l" style="padding-left:8ch">return points[:2]</span></code></td><td>Hand back the first two.</td></tr></table><p>And three lines at the very left, to try it:</p><div class="block"><div class="bar"><span>my_notes.py, below what you have</span></div><pre><code>question = input(&quot;Ask your notes: &quot;)
+found = search(question)
+print(&quot;Best two notes:&quot;, found)</code></pre></div><p class="mini">In plain words</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">question = input(&quot;Ask your notes: &quot;)</span></code></td><td>Wait for your question.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">found = search(question)</span></code></td><td>Search.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(&quot;Best two notes:&quot;, found)</span></code></td><td>Show the names, with the number of shared words.</td></tr></table><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run my_notes.py</code></pre></div><p>Ask: <i>When does the school bus leave on Friday?</i></p><div class="expected"><span class="lbl">Expected</span><div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre class="wrap"><code>Best two notes: [(4, &#x27;school&#x27;), (2, &#x27;wifi&#x27;)]</code></pre></div><p>Four words in common with <i>school</i>: the, school, bus, on. No Claude yet, so this cost nothing.</p></div></li><li class="step" id="answer"><div class="head"><span class="num">4</span><h3>Let Claude answer, from those two notes only</h3><span class="tag phase">TYPE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>First put the two notes in one text. Then ask, with a rule that keeps it honest:</p><div class="block"><div class="bar"><span>my_notes.py, below what you have</span></div><pre><code>pages = &quot;&quot;
+for score, name in found:
+    pages = pages + name + &quot;: &quot; + NOTES[name] + &quot;\n&quot;
+
+RULE = &quot;Answer only from these notes, and name the note. If they don&#x27;t say, answer: not in my notes.&quot;
+reply = client.messages.create(model=MODEL, max_tokens=1024, system=RULE,
+                               messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: pages + &quot;Question: &quot; + question}])
+print(text_of(reply))</code></pre></div><p class="mini">In plain words</p><table class="read"><tr><th>The code</th><th>In plain words</th></tr><tr><td><code><span class="l" style="padding-left:4ch">pages = &quot;&quot;</span></code></td><td>An empty text.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">for score, name in found:</span></code></td><td>For each of the two notes...</td></tr><tr><td><code><span class="l" style="padding-left:8ch">pages = pages + name + &quot;: &quot; + NOTES[name] + &quot;\n&quot;</span></code></td><td>...add its name and its words.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">RULE = &quot;Answer only from these notes, and name the note. If they don&#x27;t say, answer: not in my notes.&quot;</span></code></td><td>Answer from these notes only, and say which. If it isn't there, say so.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">reply = client.messages.create(model=MODEL, max_tokens=1024, system=RULE,</span><span class="l" style="padding-left:12ch">messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: pages + &quot;Question: &quot; + question}])</span></code></td><td>Ask. Claude gets the two notes and the question. It takes two lines.</td></tr><tr><td><code><span class="l" style="padding-left:4ch">print(text_of(reply))</span></code></td><td>Show the answer.</td></tr></table><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run my_notes.py</code></pre></div><p>Ask the same question again.</p><div class="expected"><span class="lbl">Expected</span><div class="block"><div class="bar"><span>A real run, 19 Dec</span></div><pre class="wrap"><code>Ask your notes: When does the school bus leave on Friday?
+Best two notes: [(4, &#x27;school&#x27;), (2, &#x27;wifi&#x27;)]
+The school bus leaves at 7:20 on Fridays. This is from your school note.</code></pre></div><p>7:20, not 7:40, and it names the note. <b>That's RAG: search first, then answer from what you found.</b> Week 3 did the same with 45 documents.</p></div></li><li class="step" id="miss"><div class="head"><span class="num">5</span><h3>Ask two questions it can't answer</h3><span class="tag phase">READ</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Nothing to type in the file this time. Run it twice, with these questions:</p><div class="block"><div class="bar"><span>Ask these</span></div><pre class="wrap"><code>When is the gas cylinder due?
+When do the kids go in the morning?</code></pre></div><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run my_notes.py</code></pre></div><p>Both get the same answer. <b>One of them should worry you.</b> Which?</p><div class="expected"><span class="lbl">Expected</span><div class="block"><div class="bar"><span>Two real runs, 19 Dec</span></div><pre class="wrap"><code>Ask your notes: When is the gas cylinder due?
+Best two notes: [(3, &#x27;car&#x27;), (2, &#x27;wifi&#x27;)]
+Not in my notes.
+
+Ask your notes: When do the kids go in the morning?
+Best two notes: [(2, &#x27;doctor&#x27;), (2, &#x27;car&#x27;)]
+Not in my notes.</code></pre></div><p>The first is right: there's no note about gas. The second is <b>wrong</b>. The answer is in the <i>school</i> note, but the question says “kids” and “go”, and the note says “school bus” and “leaves”. The search missed it, so Claude never saw it. Search by <i>meaning</i>, from Week 3, is made for questions like that.</p></div></li><li class="step" id="yours"><div class="head"><span class="num">6</span><h3>Make it yours</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Write your own notes: five to ten, about your home, your team or your hobby. Use made-up details, not private ones, because the best two are sent to Claude. Then ask three questions: one that works, one that isn't in your notes, and one that the search misses.</p><table class="rec"><tr><th></th><th>My question</th></tr><tr><td>It works</td><td><input data-note="p4-0-1"></td></tr><tr><td>Not in my notes, rightly</td><td><input data-note="p4-1-1"></td></tr><tr><td>The search missed it</td><td><input data-note="p4-2-1"></td></tr></table><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run my_notes.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>You can make it fail on purpose, and say why. That's worth more than three right answers.</div></li><li class="step stretch" id="fix"><div class="head"><span class="num">7</span><h3>Help the search</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Take the question it missed. Add the words people really use to the <i>note</i>, such as “kids” and “morning”, and ask again.</p><div class="expected"><span class="lbl">Expected</span>Now it's found. Good notes use the words people ask with.</div></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>It says “not in my notes”, but you know it's there. Where do you look first?</p><details class="answer"><summary>Answer</summary><p>At the line “Best two notes”. If the right note isn't in it, the search missed, and Claude never had a chance.</p></details></li><li><p>Why send two notes, and not all five?</p><details class="answer"><summary>Answer</summary><p>With five you could send them all. With five thousand it gets expensive, and then they no longer fit.</p></details></li><li><p>What stops it from making an answer up?</p><details class="answer"><summary>Answer</summary><p>The rule: only from these notes, or say so. It's a request, so check now and then. Asking for the note's name makes checking easy.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary><code>SyntaxError: '(' was never closed</code>, or <code>unterminated string literal</code></summary><p>A bracket or a quote has no partner. Python names the line where it was opened. Compare that line with the page, one sign at a time.</p></details><details><summary><code>IndentationError</code>, or <code>'break' outside loop</code></summary><p>The spaces at the start of a line are wrong. Use four spaces for each level. Several lines too far left? Select them and press <b>Tab</b> once.</p></details><details><summary><code>NameError: name '…' is not defined</code></summary><p>A typing mistake in a name. Python often suggests the right one: <code>Did you mean…?</code></p></details><details><summary><code>ModuleNotFoundError: No module named 'common'</code></summary><p>The file is in the wrong folder. It belongs in <code>week3-rag-and-context</code>, next to <code>common.py</code>.</p></details><details><summary><code>STOP: your Claude key isn't in this folder yet.</code></summary><p>Copy <code>.env</code> into this folder: <a href="setup.html">the Week 3 setup page</a> has the command.</p></details><details><summary>Nothing changes when you run it</summary><p>The file isn't saved. Press <b>Ctrl+S</b> (macOS: <b>Cmd+S</b>) and run it again.</p></details>
+<div id="finished"></div><div class="box"><h3>The finished file</h3><details><summary>Show all 29 lines</summary><div class="block"><div class="bar"><span>my_notes.py</span><button class="copy" type="button">Copy</button></div><pre><code>from common import MODEL, client, text_of
+
+NOTES = {
+    &quot;wifi&quot;: &quot;The wifi name is Lotus. The password is on the back of the router.&quot;,
+    &quot;car&quot;: &quot;The car service is due in March. The garage is near the temple.&quot;,
+    &quot;school&quot;: &quot;The school bus leaves at 7:40. On Fridays it leaves at 7:20.&quot;,
+    &quot;doctor&quot;: &quot;Dr. Rao sees patients from 6 to 8 in the evening, not on Sundays.&quot;,
+    &quot;water&quot;: &quot;The water tanker comes on Tuesday and Saturday, before 9.&quot;,
+}
+
+
+def words(text):
+    for sign in &quot;?.,&quot;:
+        text = text.replace(sign, &quot; &quot;)
+    return set(text.lower().split())
+
+
+def search(question):
+    points = []
+    for name in NOTES:
+        shared = words(question) &amp; words(NOTES[name])
+        points.append((len(shared), name))
+    points.sort(reverse=True)
+    return points[:2]
+
+
+question = input(&quot;Ask your notes: &quot;)
+found = search(question)
+print(&quot;Best two notes:&quot;, found)
+
+pages = &quot;&quot;
+for score, name in found:
+    pages = pages + name + &quot;: &quot; + NOTES[name] + &quot;\n&quot;
+
+RULE = &quot;Answer only from these notes, and name the note. If they don&#x27;t say, answer: not in my notes.&quot;
+reply = client.messages.create(model=MODEL, max_tokens=1024, system=RULE,
+                               messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: pages + &quot;Question: &quot; + question}])
+print(text_of(reply))</code></pre></div></details></div><div class="box"><h3>Done?</h3><p>Post a screenshot of your own version in the group: the last step, with your change. Keep the file, but don't commit it to the team's repo, where a teammate's file has the same name.</p></div><div class="box"><h3>Want to read more?</h3><ul><li><a href="rag-and-context.html">RAG and context, explained</a>: Week 3's idea, with no code</li><li><a href="how-the-code-works.html">How the code works</a>: Week 3's bigger search, line by line</li></ul></div>
+<div class="next"><span class="links"><a href="practice-mark-the-model.html">← Practice 3</a> · <a href="index.html">Week 3 home</a> · <a href="practice.html"><b>Back to the list →</b></a></span></div>
+<footer><span>AI Engineering Programme · Week 3 · Practice 4. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>
